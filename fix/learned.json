@@ -95,10 +95,6 @@
       "cat": "net"
     },
     {
-      "topic": "Using two internet connections at home (backup line or sharing the load)",
-      "cat": "net"
-    },
-    {
       "topic": "Can't open the second router's settings page after switching it to access point mode",
       "cat": "net"
     },
@@ -112,6 +108,10 @@
     },
     {
       "topic": "Fiber box lights look normal but there's still no internet",
+      "cat": "net"
+    },
+    {
+      "topic": "Backup internet doesn't take over when the main line stops working",
       "cat": "net"
     },
     {
@@ -247,6 +247,15 @@
       "result": "added",
       "guide": "fiber-ont-red-light",
       "summary": "A red LOS light means no signal is coming through the fiber, so restart once, look for a bent or chewed cable, then call the provider. Fixer sent no new report since lap 49, and its leads were off topic. One provider page was left out because it held hidden instructions unrelated to the topic."
+    },
+    {
+      "date": "2026-12-27",
+      "topic": "Using two internet connections at home (backup line or sharing the load)",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "two-internet-connections",
+      "summary": "Two internet lines make a good backup, but an ordinary router won't add their speeds together for one download; test the backup with the main line plugged in but dead, not just unplugged. Fixer sent no new report since lap 49, so there was nothing new to grade."
     }
   ],
   "checks": [
@@ -1594,6 +1603,142 @@
         {
           "title": "Red light on LOS, tests say all fine (Sky forum)",
           "url": "https://helpforum.sky.com/t5/Broadband/Red-light-on-LOS-Tests-say-all-fine-Help-please/td-p/4686885"
+        }
+      ]
+    },
+    {
+      "id": "two-internet-connections",
+      "cat": "net",
+      "icon": "🔀",
+      "title": "Two internet connections: not faster, or the backup won't kick in",
+      "summary": "You have two internet lines, or a main line and a phone hotspot, and want them to work together, but downloads aren't faster or the backup doesn't take over.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "30–60 min",
+      "aliases": [
+        "dual wan",
+        "multi wan",
+        "combine internet connections",
+        "merge two internet connections",
+        "load balancing",
+        "failover",
+        "backup internet",
+        "two modems",
+        "two isps",
+        "hotspot backup",
+        "bonding",
+        "second internet line"
+      ],
+      "safety": [
+        "A phone or 4G/5G backup can use a lot of data. Check your plan's data limit and extra charges before you turn it on.",
+        "The internet will drop while you change these settings. Pick a time when nobody needs it for work, school, medical gear or an alarm system."
+      ],
+      "checks": [
+        "Decide what you want: a backup for when the main line fails, or both lines used at once. Backup is the simpler choice.",
+        "Test each line alone. Connect to just one, open a few websites, then do the same with the other. Fix a bad line first.",
+        "Look up your router's model number plus “dual WAN” or “multi-WAN”. WAN means the internet side of the router. Not every router can do this."
+      ],
+      "steps": [
+        [
+          "Know what two lines can do",
+          "A router can share your devices and apps across two lines, but one ordinary download still uses one line. ASUS gives this example: a 100 and a 400 Mbps line top out at about 400, not 500."
+        ],
+        [
+          "Try the simple backup first",
+          "If you rarely lose internet, a phone hotspot may be enough. Some mesh systems can switch to a saved hotspot by themselves. On eero this is called Hotspot Backup, and it usually needs a paid plan."
+        ],
+        [
+          "Update the router",
+          "Open the router's app or settings page and install any update. Older software may not have the two-line option. On TP-Link, the router must also be in Wireless Router mode, not Access Point mode."
+        ],
+        [
+          "Connect the second line",
+          "Keep the main modem in the router's normal internet port. Connect the second modem to the port your manual names, often a LAN port you switch over in settings. Some routers also take a phone or 4G/5G stick by USB."
+        ],
+        [
+          "Turn on the two-line setting",
+          "On ASUS, look for WAN, then Dual WAN. On TP-Link, look for Advanced, Network, Internet, then Multi-WAN. Menus vary by model. Choose the main line as primary and the other as secondary."
+        ],
+        [
+          "Choose Failover for most homes",
+          "Failover keeps the second line waiting until the main one fails. If there's an “allow failback” box, tick it so the router returns to the main line by itself."
+        ],
+        [
+          "Use Load Balance only if you need it",
+          "Load Balance uses both lines at once. Put the faster line first and give it the bigger share. Port forwarding and some other features may stop working properly on the second line."
+        ],
+        [
+          "Test it before you need it",
+          "Unplug the main modem's network cable from the router, wait a few minutes, and open a website. Plug it back in and check that the router returns to the main line."
+        ],
+        [
+          "Test a real outage too",
+          "Leave the network cable in, but disconnect the internet line from the modem if it simply unscrews or unclips. Don't unplug a fiber cable. If the backup doesn't start, look for a “network detection” setting that uses ping or DNS checks."
+        ]
+      ],
+      "tips": [
+        "People who tried this at home say the gain shows up when many things download at once, or in speed tests that open several connections. One big file usually isn't faster.",
+        "Truly joining two lines is called bonding. It needs the provider's support, or an app or service made for it. A bonding app can work with home internet plus a phone, but free plans may have a small data limit.",
+        "If a new modem gets no connection from the router, restart the modem after you move the cable. That fixed the second line for one person using cable and 5G home internet together.",
+        "If pages keep failing with Load Balance on but each line works alone, switch to Failover. One person had most pages fail that way and never found a fix.",
+        "With Load Balance, your outside internet address can keep changing. Look for a setting called “sticky connections”, or tie one device to one line.",
+        "One person's backup started when the cable was unplugged, but not when the main line was plugged in with no internet. Until yours passes both tests, be ready to unplug the main line by hand.",
+        "If the router switches back and forth on short blips, set it to wait for at least 3 failed checks."
+      ],
+      "pro": [
+        "Each line works alone, but not together, after an update and a restart. Contact the router maker's support.",
+        "One of the lines fails on its own. Call that provider.",
+        "You need both lines truly joined for work. Ask the provider, or a network installer, about a bonded service."
+      ],
+      "subs": [
+        "HomeNetworking"
+      ],
+      "q": "dual WAN router failover vs load balancing home setup",
+      "added": "2026-12-27",
+      "sources": [
+        {
+          "title": "Dual WAN introduction and setup: Failover and Load Balance (ASUS)",
+          "url": "https://www.asus.com/support/faq/1011719/"
+        },
+        {
+          "title": "Understanding Dual WAN Load Balancing (ASUS)",
+          "url": "https://www.asus.com/uk/support/FAQ/1050116"
+        },
+        {
+          "title": "How to Set Up Dual WAN Failover for Automatic Network Backup (ASUS)",
+          "url": "https://www.asus.com/support/faq/1057707/"
+        },
+        {
+          "title": "How to Set Up Multi-WAN Backup on TP-Link Wi-Fi Router (TP-Link)",
+          "url": "https://www.omadanetworks.com/uk/support/faq/5249/"
+        },
+        {
+          "title": "What is eero Hotspot Backup? (eero)",
+          "url": "https://eero.com/support/articles/what-is-eero-hotspot-backup"
+        },
+        {
+          "title": "Channel bonding explained (Speedify)",
+          "url": "https://speedify.com/blog/combining-internet-connections/channel-bonding-speedify/"
+        },
+        {
+          "title": "Have multiple internet connections? Combine them (AnandTech forum)",
+          "url": "https://forums.anandtech.com/threads/have-multiple-internet-connections-combine-them.2498532"
+        },
+        {
+          "title": "Help with dual WAN load balancing (AnandTech forum)",
+          "url": "https://forums.anandtech.com/threads/help-with-dual-wan-load-balancing-rt-n66u.2451702"
+        },
+        {
+          "title": "Load balancing two internet connections (TP-Link forum)",
+          "url": "https://community.tp-link.com/en/home/forum/topic/579292"
+        },
+        {
+          "title": "Failover fails when the main line is plugged in but has no internet (TP-Link forum)",
+          "url": "https://community.tp-link.com/en/home/forum/topic/795634"
+        },
+        {
+          "title": "Load balance keeps switching IP addresses (Netgate forum)",
+          "url": "https://forum.netgate.com/post/93680"
         }
       ]
     }
