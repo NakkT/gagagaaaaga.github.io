@@ -7,10 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Internet drops at the same time every night",
-      "cat": "net"
-    },
-    {
       "topic": "Game console says NAT type strict or double NAT",
       "cat": "net"
     },
@@ -112,6 +108,10 @@
     },
     {
       "topic": "Backup internet doesn't take over when the main line stops working",
+      "cat": "net"
+    },
+    {
+      "topic": "Internet drops when a TV, light or appliance switches on (electrical interference)",
       "cat": "net"
     },
     {
@@ -256,6 +256,15 @@
       "result": "added",
       "guide": "two-internet-connections",
       "summary": "Two internet lines make a good backup, but an ordinary router won't add their speeds together for one download; test the backup with the main line plugged in but dead, not just unplugged. Fixer sent no new report since lap 49, so there was nothing new to grade."
+    },
+    {
+      "date": "2026-12-28",
+      "topic": "Internet drops at the same time every night",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "internet-drops-same-time",
+      "summary": "Write down the exact times first: slow all evening points to a busy network, while a drop at the same minute points to a schedule, a restart, or something switching on nearby. Fixer sent no new report since lap 49, and its leads didn't fit this problem closely enough to use."
     }
   ],
   "checks": [
@@ -1739,6 +1748,149 @@
         {
           "title": "Load balance keeps switching IP addresses (Netgate forum)",
           "url": "https://forum.netgate.com/post/93680"
+        }
+      ]
+    },
+    {
+      "id": "internet-drops-same-time",
+      "cat": "net",
+      "icon": "🌙",
+      "title": "Internet drops at the same time every night",
+      "summary": "Your internet cuts out or crawls at about the same time each night, then comes back by itself or after a restart.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "20 min, plus notes",
+      "aliases": [
+        "internet drops every night",
+        "wifi goes out at night",
+        "internet cuts out same time every day",
+        "internet slow at night",
+        "internet drops at 3am",
+        "wifi turns off at bedtime",
+        "router restarts every night",
+        "evening internet slow",
+        "nightly disconnect",
+        "internet goes out every evening"
+      ],
+      "safety": [
+        "Leave the wires, cable box and equipment outside your home alone. Those are for the provider.",
+        "Don't switch off medical gear, alarms, the fridge or heating in cold weather while you look for the cause."
+      ],
+      "checks": [
+        "Is it a full drop, or just slow? Slow from about 7 to 11 PM is often a busy network. A drop at an exact minute points more to a schedule, a restart, or something switching on.",
+        "Does it hit everything, or just one phone or computer? If it's one device, look for a bedtime pause, sleep setting or scheduled job on that device.",
+        "Check your provider's app for planned maintenance. It's usually done overnight."
+      ],
+      "steps": [
+        [
+          "Write down three nights",
+          "Note the start time, how long it lasts, and what the lights on the modem and router look like. An exact pattern is your best clue, and the provider will ask for it."
+        ],
+        [
+          "See which box is dropping",
+          "During a drop, look at both boxes. If the Wi-Fi name disappears, suspect the router. If Wi-Fi stays connected but nothing loads, suspect the modem or the line."
+        ],
+        [
+          "Look for a Wi-Fi off timer",
+          "Open the router's app or settings page. On many TP-Link routers it's Advanced, Wireless, Wireless Settings, then Wireless Schedule. Turn it off if you don't want it."
+        ],
+        [
+          "Look for a bedtime pause",
+          "Family settings can pause devices at a set time. In Google Home, tap Home, Wi-Fi, then Family Wi-Fi. In the Xfinity app, open the person's page and tap the gear to find the schedule pause."
+        ],
+        [
+          "Look for a planned restart",
+          "Some routers can restart themselves on a timer. On ASUS it's Administration, System, Enable scheduler reboot. A restart takes about 1 to 3 minutes, so move it to an hour when everyone's asleep. Check that the router's clock is right too."
+        ],
+        [
+          "Test with a cable",
+          "At the bad time, plug a computer into the router with a network cable and run a speed test. Then test a phone on Wi-Fi. If only the phone is slow, the Wi-Fi is the problem. If both are slow at night but fine at midday, call the provider."
+        ],
+        [
+          "Ease the evening rush",
+          "Move big downloads, game updates and cloud backups to late at night. Use a cable for the TV or game console if you can, and put phones and laptops on 5 GHz Wi-Fi."
+        ],
+        [
+          "Look for something switching on",
+          "Think about what starts at that time: an old TV, heating, a pump, holiday lights, a timer. Leave one suspect off for a night, and plug the router in away from it. Ask neighbors if theirs drops too."
+        ],
+        [
+          "Tighten the cables and call",
+          "Make sure the internet cable is finger-tight or fully clicked in at both ends. Then give the provider your list of times and ask for a line check, during the bad hour if possible."
+        ]
+      ],
+      "tips": [
+        "Replacing the router often doesn't fix this. In several threads people swapped routers or modems and the drops carried on, so do the notes and the cable test before you buy anything.",
+        "One person had drops at two homes. Both were traced to the provider's wiring, and at one a second technician found a worn cable on the roof. If the first visit finds nothing, ask for another.",
+        "A whole village in Wales lost broadband around 7 AM each day. Engineers traced it to one old TV being switched on, and it stopped when the TV was retired.",
+        "If a fix seems to work, wait a week before you celebrate. One person moved the router to a different outlet and it looked solved, but the drops came back at a new time a few days later.",
+        "If your modem has an event log, look for “T3” or “T4” timeout errors at the time of the drop. Xfinity says these can mean a signal problem. Take a photo for the provider.",
+        "You usually can't change when a provider does maintenance. If a short overnight drop is a real problem, ask what they can do, or use a phone hotspot for that time."
+      ],
+      "pro": [
+        "The modem's internet light goes off or blinks at each drop. Call the provider for a line check.",
+        "Neighbors with the same provider lose service at the same time. Each home should report it.",
+        "You see damaged, loose or hanging cable outside. Stay away from it and call the provider.",
+        "It's slow every evening even with a cable. Only the provider can fix a crowded network, so ask about their plans or another type of connection."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "techsupport"
+      ],
+      "q": "internet drops same time every night how to find the cause",
+      "added": "2026-12-28",
+      "sources": [
+        {
+          "title": "How to set up a wireless schedule on a TP-Link router (TP-Link)",
+          "url": "https://www.tp-link.com/support/faq/2596/"
+        },
+        {
+          "title": "How to set up an ASUS router to restart at specific times (ASUS)",
+          "url": "https://asus.com/support/FAQ/1049258"
+        },
+        {
+          "title": "Pause the internet on demand or on a schedule (Google Nest Help)",
+          "url": "https://support.google.com/googlenest/answer/7535858?hl=en"
+        },
+        {
+          "title": "Manage people and pauses in the Xfinity app (Xfinity)",
+          "url": "https://www.xfinity.com/support/articles/xfinity-xfi-manage-profiles"
+        },
+        {
+          "title": "Why your internet slows down at night (EPB)",
+          "url": "https://epb.com/get-connected/tech-support/why-your-internet-slows-down-at-night/"
+        },
+        {
+          "title": "What is repetitive electrical impulse noise? (KCOM)",
+          "url": "https://www.kcom.com/home/help/broadband/what-is-repetitive-electrical-impulse-noise-rein/"
+        },
+        {
+          "title": "Old TV responsible for broadband woes (Ofcom)",
+          "url": "https://www.ofcom.org.uk/spectrum/interference/old-tv-responsible-for-broadband-woes"
+        },
+        {
+          "title": "Disconnects every night (BT Community)",
+          "url": "https://community.bt.com/t5/BT-Fibre-broadband/Re-Disconnects-every-night-Frustrating/m-p/2271002"
+        },
+        {
+          "title": "Internet drops every day at the same time, 3 PM (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/your-home-network/internet-drops-everyday-at-same-time-3pm-us-est/6810bbd3da1104172e5fa2ae"
+        },
+        {
+          "title": "Internet drops every day at 1:06 AM (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/customer-service/internet-drops-every-day-at-106-am/68204df0b784f9040cd7d693"
+        },
+        {
+          "title": "Router disconnects every night (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/en-home-nighthawk-pro-gaming-routers/xr500-dc-every-night/2325007/replies/2326916"
+        },
+        {
+          "title": "Disconnects at the same exact time each day (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/home-wifi-routers-nighthawk/disconnects-at-the-same-exact-time-each-day/2139578"
+        },
+        {
+          "title": "Internet goes out every day at 7:34 PM (Cox forum)",
+          "url": "https://forums.cox.com/discussions/internet/internet-goes-out-every-day-at-734-pm-this-is-absolutely-a-cox-router-problem-wh/141586/replies/141589"
         }
       ]
     }
