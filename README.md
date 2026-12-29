@@ -21,6 +21,13 @@ plumbing, heating and cooling, and appliances. Works offline once opened.
   session that researches one new problem and adds a guide to `fix/learned.json`
   (instructions in `agent/AGENT.md`, safety and format checker in `agent/check_learned.py`).
 
+## Astray: https://gagagaaaaga.github.io/astray/
+
+A product page for Astray, a planned GPS tracker that hides under a bike's bottle holder.
+Visitors pick a bike color and an Astray color and see both on the bike. Plain HTML and CSS
+with jQuery (copied into `astray/js/`). The price and the colors are at the top of
+`astray/js/site.js`. Astray isn't built or on sale yet, and the page says so.
+
 ## Outage Resilience Simulator: https://gagagaaaaga.github.io
 
 A walkthrough of a Python simulator showing how multiple servers, availability
