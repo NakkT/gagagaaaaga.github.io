@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astray bike tracker</title>
-<meta name="claude:search" content="Product website for Astray, a planned hidden GPS tracker that bolts under a bike's bottle holder. Visitors pick their bike's color and Astray's color and see both change on a rendered bike. Yellow and white page with road-sign lettering. Also a landing page or color configurator.">
+<meta name="claude:search" content="Product website for Astray, a planned hidden GPS tracker that bolts under a bike's bottle holder. Visitors pick their bike's color and Astray's color and see both change on a rendered bike. Yellow and white page with road-sign lettering. A short looping animation shows the parts inside. Also a landing page or color configurator.">
 <meta name="description" content="Astray is a planned GPS tracker that hides under your bike's bottle holder, in a color that matches your frame.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <header>
   <a class="logo" href="#top">Astray</a>
   <nav aria-label="Main">
-    <a href="#strip">The strip</a>
+    <a href="#film">Film</a>
     <a href="#how">How it works</a>
     <a href="#fit">Fit</a>
     <a href="#questions">Questions</a>
@@ -39,6 +39,11 @@
     </div>
     <div class="note"><p id="verdict" aria-live="polite">Red Astray on a blue bike. Match them to hide it.</p><button type="button" id="match">Match my bike</button></div>
   </div>
+</section>
+
+<section class="film" id="film" aria-label="Film">
+  <video id="filmVideo" muted loop playsinline preload="none" poster="video/astray-wide.webp" aria-label="Animation: Astray comes apart to show its battery, GPS, Bluetooth and 4G boards, slides under a bike's bottle holder, then changes through ten colors"></video>
+  <button type="button" id="filmButton">Play</button>
 </section>
 
 <section class="strip" id="strip">

@@ -72,4 +72,23 @@ $(function () {
   });
 
   show();
+
+  // Slide the bike and Astray in once both pictures are ready.
+  Promise.all($('#bikePic, #astrayPic').get().map(i => i.decode().catch(() => {}))).then(() => $('.scene').addClass('go'));
+
+  // The film: phones get the square version. It plays only while it's on screen.
+  const video = $('#filmVideo')[0], $button = $('#filmButton');
+  const file = 'video/astray-' + (matchMedia('(max-width: 640px)').matches ? 'square' : 'wide');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  let wanted = !calm;
+  video.poster = file + '.webp';
+  const play = () => {
+    if (!video.src) video.src = file + '.mp4';
+    video.play().catch(() => {});
+  };
+  $(video).on('play pause', () => $button.text(video.paused ? 'Play' : 'Pause'));
+  $button.on('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+  new IntersectionObserver(seen => {
+    if (seen[seen.length - 1].isIntersecting && wanted) play(); else video.pause();
+  }, { threshold: 0.25 }).observe(video);
 });
