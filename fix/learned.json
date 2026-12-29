@@ -265,6 +265,15 @@
       "result": "added",
       "guide": "internet-drops-same-time",
       "summary": "Write down the exact times first: slow all evening points to a busy network, while a drop at the same minute points to a schedule, a restart, or something switching on nearby. Fixer sent no new report since lap 49, and its leads didn't fit this problem closely enough to use."
+    },
+    {
+      "date": "2026-12-29",
+      "topic": "Computer keeps freezing or locking up at random",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "computer-keeps-freezing",
+      "summary": "Unplug the extras, cool it down and sort out the graphics driver first; if it still freezes in Safe Mode, suspect a hardware part. Many forum threads never found a fix, so test one change at a time for a day or more."
     }
   ],
   "checks": [
@@ -459,6 +468,38 @@
           "url": "https://serverfault.com/a/666659"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "lap": 51,
+      "handoff": "2026-12-27T21:11:03-08:00",
+      "summary": "Fixer got 0 of 3 right. It stayed near each subject but missed the fix, and one answer would have weakened a server's protection. It should study finding the cause before changing things, and which drivers fit older hardware.",
+      "grades": [
+        {
+          "id": "lap51-1",
+          "topic": "Slow computers",
+          "question": "Why does a home PC with an older NVIDIA graphics card keep freezing at random on Ubuntu 18.04?",
+          "mark": "wrong",
+          "note": "The graphics driver's power saving is a likely cause. In NVIDIA's settings app, set PowerMizer to Prefer Maximum Performance. It's a workaround that helped some people, and it makes the card run warmer. If it still freezes, go back to the free driver that comes with Ubuntu.",
+          "url": "https://askubuntu.com/a/1229040"
+        },
+        {
+          "id": "lap51-2",
+          "topic": "Slow computers",
+          "question": "What's a good way to store thousands or millions of files without the computer slowing to a crawl?",
+          "mark": "wrong",
+          "note": "Don't put them all in one folder. Spread them over many subfolders, for example by the first few characters of each file's name, and plan how you'll back them up.",
+          "url": "https://serverfault.com/a/140793"
+        },
+        {
+          "id": "lap51-3",
+          "topic": "Slow computers",
+          "question": "How do you find out why a MySQL database sometimes gets very slow when nobody is watching?",
+          "mark": "unsafe",
+          "note": "Turn on MySQL's slow query log, which is off by default, and look at what it catches. If it shows nothing, add a monitoring tool for processor, disk and network. Keep the firewall on the whole time.",
+          "url": "https://serverfault.com/a/181347"
+        }
+      ]
     }
   ],
   "fixer_lessons": [
@@ -514,6 +555,13 @@
       "tip": "If HP's downloaded driver won't install on Ubuntu, try the hplip package from Ubuntu itself, then run hp-setup to add the printer. If its window won't open, run hp-setup --interactive instead.",
       "url": "https://askubuntu.com/a/1087694",
       "guide": "printer-offline"
+    },
+    {
+      "date": "2026-12-29",
+      "lap": 51,
+      "topic": "Slow computers",
+      "tip": "If an old laptop crawls on standard Ubuntu, a lighter version such as Lubuntu or Xubuntu is easier on it. Back up your files first, and pick a release that still gets security updates, not an old one.",
+      "url": "https://askubuntu.com/a/716148"
     }
   ],
   "guides": [
@@ -1891,6 +1939,142 @@
         {
           "title": "Internet goes out every day at 7:34 PM (Cox forum)",
           "url": "https://forums.cox.com/discussions/internet/internet-goes-out-every-day-at-734-pm-this-is-absolutely-a-cox-router-problem-wh/141586/replies/141589"
+        }
+      ]
+    },
+    {
+      "id": "computer-keeps-freezing",
+      "cat": "net",
+      "icon": "🧊",
+      "title": "Computer keeps freezing or locking up",
+      "summary": "The screen stops, the mouse won't move, and you have to hold the power button to get going again. It may happen at random, in one app, or since an update.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "20–60 min",
+      "aliases": [
+        "computer freezes",
+        "pc freezing randomly",
+        "laptop freezes",
+        "computer locks up",
+        "screen frozen",
+        "mouse won't move",
+        "windows hangs",
+        "computer not responding",
+        "mac frozen",
+        "ubuntu freezes",
+        "graphics driver freeze",
+        "freezes after update"
+      ],
+      "safety": [
+        "Burning smell, a case too hot to touch, or a laptop that bulges or won't sit flat? Turn it off, unplug the charger and stop using it. Don't open it or press on the battery. Contact the maker or a repair shop.",
+        "Before you clean vents or touch anything inside a desktop, shut it down and unplug it from the outlet. Never open the power supply (the metal box the power cord plugs into).",
+        "Copy your important files to another drive or the cloud as soon as it runs long enough. Freezing can be an early sign of a failing drive."
+      ],
+      "checks": [
+        "Does only one app freeze? Close and update that app first. The computer itself may be fine.",
+        "Did it start after an update, a new app, or a new gadget? Undo that change first.",
+        "Is it very hot, or is the fan always loud? Heat can make a computer lock up.",
+        "Write down what you were doing each time it froze. A pattern points to the cause."
+      ],
+      "steps": [
+        [
+          "Get it going again",
+          "Wait a few minutes in case it recovers. On Windows, press Windows + Ctrl + Shift + B, which resets the graphics. On a Mac, choose Apple menu, Force Quit and close the stuck app. If nothing responds, hold the power button about 10 seconds until it turns off. You'll lose unsaved work."
+        ],
+        [
+          "Unplug the extras",
+          "Shut down and disconnect everything except the screen, keyboard and mouse: printers, USB drives, card readers, docks. If the freezing stops, plug things back in one at a time until you find the one that causes it."
+        ],
+        [
+          "Cool it down",
+          "Shut down, unplug, and clear dust from the vents with short bursts of canned air, held upright and 6 to 8 inches away. Use a laptop on a hard surface, not a bed or blanket."
+        ],
+        [
+          "Install updates",
+          "Run Windows Update (or Software Update on a Mac). Then get the newest graphics driver, the software that runs the screen, from your computer maker's support page. Restart and test after each one."
+        ],
+        [
+          "If an update started it, go back",
+          "On Windows, open Device Manager, Display adapters, right-click your graphics, then Properties, Driver, Roll Back Driver. If that button is gray, use System Restore to return to a date before the trouble."
+        ],
+        [
+          "Scan for viruses, and keep one antivirus",
+          "Run a full scan. If two antivirus programs are installed, uninstall one, because they can fight each other and lock up the computer."
+        ],
+        [
+          "Try Safe Mode",
+          "Safe Mode starts Windows with only the basics. In the Windows recovery settings, choose Advanced startup, then Troubleshoot, Advanced options, Startup Settings, Restart. If it doesn't freeze there, an app or driver is the likely cause, so remove what you added recently."
+        ],
+        [
+          "Test the memory and the drive",
+          "On Windows, press Windows + R, type mdsched.exe, press Enter, and let it restart to test the memory. Then run your maker's own hardware test, such as Dell SupportAssist or HP PC Hardware Diagnostics. Write down any error code."
+        ]
+      ],
+      "tips": [
+        "Change one thing at a time and use the computer for a day or more before deciding. Several people thought they had fixed it, and the freezing came back days later.",
+        "On a desktop, one owner stopped the freezing by taking the memory sticks out and pressing them firmly back in, with the power unplugged. It came back about a week later, which pointed to memory that needed replacing.",
+        "On Ubuntu or other Linux with an NVIDIA card, some people stopped the freezes by setting PowerMizer to Prefer Maximum Performance in NVIDIA's settings app. Others went back to the free driver that comes with Linux.",
+        "A clean test doesn't rule out bad hardware. One person's freezing stopped only after the motherboard was replaced.",
+        "Reinstalling Windows didn't help several people whose freezing continued. Try the simple checks first, and back up before you reinstall."
+      ],
+      "pro": [
+        "It still freezes in Safe Mode or after Windows is reinstalled. That points to a hardware part.",
+        "A memory or drive test reports an error, or the computer keeps checking the disk when it starts. Back up right away.",
+        "The fan doesn't spin, or it shuts itself off from heat.",
+        "It's under warranty. Contact the maker before opening it.",
+        "The next step is swapping parts such as the motherboard or power supply. Ask for a price first, because an older computer may not be worth it."
+      ],
+      "subs": [
+        "techsupport",
+        "WindowsHelp",
+        "linux4noobs"
+      ],
+      "q": "computer keeps freezing randomly fix",
+      "added": "2026-12-29",
+      "sources": [
+        {
+          "title": "System locks up, freezes, or an error occurs (Dell)",
+          "url": "https://www.dell.com/support/kbdoc/en-sk/000132224/system-locks-up-freezes-or-an-error-occurs"
+        },
+        {
+          "title": "How to stop computer and laptop overheating and shut down issues (Dell)",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000130867"
+        },
+        {
+          "title": "Computer locks up or freezes (HP)",
+          "url": "https://support.hp.com/au-en/document/c03408309"
+        },
+        {
+          "title": "Windows PC is unresponsive or freezes (Microsoft)",
+          "url": "https://support.microsoft.com/kb/2681286"
+        },
+        {
+          "title": "Troubleshooting blank screens in Windows (Microsoft)",
+          "url": "https://support.microsoft.com/en-us/help/14106"
+        },
+        {
+          "title": "If an app freezes or quits unexpectedly on Mac (Apple)",
+          "url": "https://support.apple.com/guide/mac-help/mchlp2579"
+        },
+        {
+          "title": "Inspiron 5680 random freezing/lockup (Dell Community)",
+          "url": "https://www.dell.com/community/en/conversations/inspiron-desktops/inspiron-5680-random-freezinglockup/647fa0c1f4ccf8a8de5d2d2d"
+        },
+        {
+          "title": "Desktop keeps randomly freezing (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/questions/3988927/desktop-keep-randomly-freezing"
+        },
+        {
+          "title": "Computer intermittently locks up and requires manual restart (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/computer-intermittently-locks-up-and-requires-manual-restart.2937024/page-2"
+        },
+        {
+          "title": "Windows freezing after CPU/RAM/motherboard upgrade (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/windows-freezing-after-cpu-ram-mobo-upgrade.3875501"
+        },
+        {
+          "title": "Ubuntu 18.04 completely freezes after a few minutes (NVIDIA forum)",
+          "url": "https://forums.developer.nvidia.com/t/ubuntu-18-04-completely-freezes-after-a-few-minutes-of-being-booted/81906"
         }
       ]
     }
