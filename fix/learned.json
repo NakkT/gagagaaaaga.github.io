@@ -7,10 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Game console says NAT type strict or double NAT",
-      "cat": "net"
-    },
-    {
       "topic": "Phone or TV can't find the Chromecast or AirPlay speaker",
       "cat": "net"
     },
@@ -112,6 +108,10 @@
     },
     {
       "topic": "Internet drops when a TV, light or appliance switches on (electrical interference)",
+      "cat": "net"
+    },
+    {
+      "topic": "Phone charges over USB but the computer doesn't see it",
       "cat": "net"
     },
     {
@@ -274,6 +274,15 @@
       "result": "added",
       "guide": "computer-keeps-freezing",
       "summary": "Unplug the extras, cool it down and sort out the graphics driver first; if it still freezes in Safe Mode, suspect a hardware part. Many forum threads never found a fix, so test one change at a time for a day or more."
+    },
+    {
+      "date": "2026-12-30",
+      "topic": "Game console says NAT type strict or double NAT",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "console-strict-nat",
+      "summary": "Two routers in a row is a common cause, and switching your own router or mesh to access point mode can fix it in minutes; if the provider shares one address among many homes, only they can fix it. Fixer's leads on this were cut short or didn't fit, and Xbox's own help page wouldn't open, so neither is counted."
     }
   ],
   "checks": [
@@ -500,6 +509,38 @@
           "url": "https://serverfault.com/a/181347"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "lap": 55,
+      "handoff": "2026-12-28T20:01:30-08:00",
+      "summary": "Fixer got 0 of 3 right. All three questions were about phones and tablets, and its answers drifted to other devices or unrelated settings. It should study checking the cable and port first, and what phone apps can really do.",
+      "grades": [
+        {
+          "id": "lap55-1",
+          "topic": "Phones and tablets",
+          "question": "An older Android phone charges over USB, but no computer notices it's plugged in, while another phone works on the same cable.",
+          "mark": "wrong",
+          "note": "Try another cable, another computer and another phone to find the bad part. Here the cable and computers were fine, so it was the phone's own USB port. Have the port repaired, and back up the phone over Wi-Fi meanwhile.",
+          "url": "https://android.stackexchange.com/a/46706"
+        },
+        {
+          "id": "lap55-2",
+          "topic": "Phones and tablets",
+          "question": "Can an Android tablet keep only some Dropbox folders instead of everything?",
+          "mark": "wrong",
+          "note": "The Dropbox app doesn't store files on the tablet unless you ask. Tap the menu next to an item and turn on Make Available Offline. Whole folders need a paid plan. A separate folder sync app is another way to do it.",
+          "url": "https://android.stackexchange.com/a/26729"
+        },
+        {
+          "id": "lap55-3",
+          "topic": "Phones and tablets",
+          "question": "Can you swap a phone's removable battery without turning the phone off, if it's on the charger?",
+          "mark": "wrong",
+          "note": "No. Turn the phone off and unplug it first. Most phones shut off when the battery comes out, and a sudden power loss can damage files or parts.",
+          "url": "https://android.stackexchange.com/a/23979"
+        }
+      ]
     }
   ],
   "fixer_lessons": [
@@ -562,6 +603,13 @@
       "topic": "Slow computers",
       "tip": "If an old laptop crawls on standard Ubuntu, a lighter version such as Lubuntu or Xubuntu is easier on it. Back up your files first, and pick a release that still gets security updates, not an old one.",
       "url": "https://askubuntu.com/a/716148"
+    },
+    {
+      "date": "2026-12-30",
+      "lap": 55,
+      "topic": "Phones and tablets",
+      "tip": "If Dropbox stops backing up your photos, check the battery. The app pauses automatic uploads when the battery is low, so plug the phone in, or upload the photos you need by hand.",
+      "url": "https://android.stackexchange.com/a/59407"
     }
   ],
   "guides": [
@@ -2075,6 +2123,154 @@
         {
           "title": "Ubuntu 18.04 completely freezes after a few minutes (NVIDIA forum)",
           "url": "https://forums.developer.nvidia.com/t/ubuntu-18-04-completely-freezes-after-a-few-minutes-of-being-booted/81906"
+        }
+      ]
+    },
+    {
+      "id": "console-strict-nat",
+      "cat": "net",
+      "icon": "🎮",
+      "title": "Game console says NAT type strict or double NAT",
+      "summary": "Your Xbox, PlayStation or Switch is online, but you can't join friends, hear party chat or stay in matches, and the network test shows a strict NAT type or a double NAT warning.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "20–40 min",
+      "aliases": [
+        "nat type strict",
+        "double nat",
+        "nat type 3",
+        "nat type d",
+        "nat type moderate",
+        "upnp not successful",
+        "can't join friends party",
+        "xbox nat",
+        "ps5 nat type failed",
+        "switch nat type",
+        "open nat",
+        "can't hear party chat"
+      ],
+      "safety": [
+        "Don't plug the console straight into the modem, and don't use the router's “DMZ” setting. Both skip the router's protection.",
+        "UPnP lets devices open doors in your router by themselves. It's handy for games, but bad software on your network can use it too. Turn it off again if it doesn't help, and keep the router updated.",
+        "Changing router settings can cut the internet for everyone for a few minutes. Take a photo of each page before you change it."
+      ],
+      "checks": [
+        "Do you need to fix it? NAT is how your router shares one internet address among all your devices. Open, Type 1, Type 2, A and B are generally fine for online play. Moderate usually works too. Strict, Type 3 and D cause the most trouble.",
+        "Find your result. Xbox: Settings, General, Network settings. PS5: Settings, Network, Connection Status, Test Internet Connection. Switch: System Settings, Internet, Test Connection.",
+        "Can't connect to just one friend? Their NAT type may be the problem, not yours.",
+        "Count your boxes. If your provider's box has Wi-Fi and you added your own router or mesh, you probably have double NAT: two routers in a row."
+      ],
+      "steps": [
+        [
+          "Restart everything",
+          "Turn off the console fully, not just to sleep. Unplug the modem and router, then plug in the modem first and the router once the modem is ready. Start the console last and run the test again."
+        ],
+        [
+          "Use only one router",
+          "If you have two, the simplest fix is to switch your own router or mesh to “access point” mode in its app. It keeps giving you Wi-Fi, and the provider's box does the routing. Some extras, like family controls, may stop working."
+        ],
+        [
+          "Or use bridge mode instead",
+          "If you want your own router in charge, set the provider's box to “bridge mode” so it acts only as a modem. Its Wi-Fi may turn off, and some boxes don't allow it, so ask the provider first. Do this step or the one before, never both."
+        ],
+        [
+          "Turn on UPnP in the router",
+          "UPnP lets the console ask the router for the connections a game needs. Look in the router's app under Advanced or NAT settings. On eero it's Settings, Advanced networking, UPnP. If it was already on, turn it off, save, and turn it on again."
+        ],
+        [
+          "Restart the console and test again",
+          "Consoles can hold on to the old result. On Xbox, hold the power button until it shuts off, then turn it back on. Then run the NAT test."
+        ],
+        [
+          "On a Switch, try IPv6 off",
+          "Nintendo suggests this one. Go to System Settings, Internet, Internet Settings, pick your network, Change Settings, and turn IPv6 Connection off. If nothing improves, turn it back on."
+        ],
+        [
+          "Update the router",
+          "Install any update in the router's app, then test again. Router updates sometimes break or fix this."
+        ],
+        [
+          "Last resort: open the ports by hand",
+          "First, in the router, reserve an address for the console so it doesn't change. Then find Port forwarding and point the game ports to that address. For Xbox, that's UDP 88, 500, 3544 and 4500, plus 3074 for both UDP and TCP. For other consoles, use the maker's list."
+        ],
+        [
+          "Check if it's your provider",
+          "Compare the internet (WAN) address on your main router's status page with what a “what is my IP” website shows. If they differ, your provider is probably sharing one address among many homes. No setting in your home can fix that, so call them."
+        ]
+      ],
+      "tips": [
+        "One parent's console showed double NAT with a provider hub plus a mesh system. Switching the mesh to access point mode took about five minutes, and the warning went away.",
+        "One person with only a modem and one router still got strict NAT. The provider was sharing addresses between homes. Once the provider changed that, opening the Xbox ports gave an open NAT.",
+        "On T-Mobile home internet, people report moderate or strict NAT that no home setting cures. One said games still worked fine on moderate, so try playing before you spend money.",
+        "Check that UPnP is really on. A helper on the Sky forum says it's off by default on Sky's newer hub.",
+        "If the result keeps switching between open and double NAT, turn the console off fully and unplug it for a moment. That brought back open NAT on Wi-Fi for one Xbox owner, though their wired connection wasn't confirmed fixed.",
+        "An open NAT won't make the internet faster or cure lag. For lag, use a network cable or move the console closer to the router."
+      ],
+      "pro": [
+        "The two addresses don't match and you have only one router. Ask your provider for a public IP address, and what it costs.",
+        "The provider's box has no bridge mode and your own router has no access point mode. Ask the provider what they support.",
+        "You have 4G or 5G home internet and strict NAT won't budge. Ask the provider if any plan gives you a public address.",
+        "The NAT test fails completely or the console has no internet at all. That's a different problem, so ask the provider to check the line."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "xboxone",
+        "PS5"
+      ],
+      "q": "fix double NAT strict NAT type game console access point mode UPnP",
+      "added": "2026-12-30",
+      "sources": [
+        {
+          "title": "NAT related troubleshooting on Nintendo Switch 2 and Switch (Nintendo)",
+          "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22455/"
+        },
+        {
+          "title": "How do I fix Xbox NAT issues with eero? (eero)",
+          "url": "https://eero.com/support/articles/how-do-i-fix-xbox-nat-issues-with-eero"
+        },
+        {
+          "title": "Fix Double NAT when two routers run at the same time (Google Nest Help)",
+          "url": "https://support.google.com/googlenest/answer/6277579?hl=en"
+        },
+        {
+          "title": "How to fix issues with Double NAT (NETGEAR)",
+          "url": "https://kb.netgear.com/30187/How-to-fix-issues-with-Double-NAT"
+        },
+        {
+          "title": "Universal Plug and Play guidance (Canadian Centre for Cyber Security)",
+          "url": "https://cyber.gc.ca/en/guidance/universal-plug-play-itsap00008"
+        },
+        {
+          "title": "What does NAT type mean for online gaming? (Engadget)",
+          "url": "https://engadget.com/2309599/what-nat-type-means-online-gaming/"
+        },
+        {
+          "title": "How to get Open NAT on Xbox with port forwarding (Windows Central)",
+          "url": "https://www.windowscentral.com/xbox-one-port-forwarding"
+        },
+        {
+          "title": "Remove double NAT for Xbox with Smart Hub 2 and Deco (BT Community)",
+          "url": "https://community.bt.com/t5/Home-setup-Wi-Fi-network/help-remove-double-nats-for-x-box-with-smart-hub-2-and-deco-P9/td-p/2276949"
+        },
+        {
+          "title": "CM500 cable modem creating double NAT (NETGEAR Community)",
+          "url": "https://community.netgear.com/t5/Cable-Modems-Routers/CM500-Cable-Modem-Creating-Double-NAT/td-p/1953060"
+        },
+        {
+          "title": "Double NAT on wired, open NAT on Wi-Fi (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/en-home-orbi-ax/double-nat-on-wired-open-nat-on-wifi/2057978"
+        },
+        {
+          "title": "Double NAT on console, home internet (T-Mobile Community)",
+          "url": "https://www.t-mobile.com/community/discussions/troubleshooting/double-nat-on-console-home-internet/121698"
+        },
+        {
+          "title": "Xbox locked to Moderate and Strict NAT type (Sky Community)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Xbox-locked-to-Moderate-and-Strict-NAT-type/m-p/5148181"
+        },
+        {
+          "title": "Double NAT with an ASUS router and AT&T gateway (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/double-nat.3635437/"
         }
       ]
     }
