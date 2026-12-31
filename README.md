@@ -1,12 +1,5 @@
 # gagagaaaaga.github.io
 
-## How NoSQL works: https://gagagaaaaga.github.io/nosql/
-
-An interactive page for learning what a NoSQL document database is. Visitors search and
-change sample records, compare a search with and without an index, and crash simulated
-servers to see replicas take over. Plain HTML/CSS/JS, all in the browser: the page is
-`nosql/index.html` and the simulation is `nosql/nosql.js`.
-
 ## Outage Resilience Simulator: https://gagagaaaaga.github.io
 
 A walkthrough of a Python simulator showing how multiple servers, availability
