@@ -1,12 +1,5 @@
 # gagagaaaaga.github.io
 
-## Astray: https://gagagaaaaga.github.io/astray/
-
-A product page for Astray, a planned GPS tracker that hides under a bike's bottle holder.
-Visitors pick a bike color and an Astray color and see both on the bike. Plain HTML and CSS
-with jQuery (copied into `astray/js/`). The price and the colors are at the top of
-`astray/js/site.js`. Astray isn't built or on sale yet, and the page says so.
-
 ## How NoSQL works: https://gagagaaaaga.github.io/nosql/
 
 An interactive page for learning what a NoSQL document database is. Visitors search and
