@@ -35,6 +35,18 @@ change sample records, compare a search with and without an index, and crash sim
 servers to see replicas take over. Plain HTML/CSS/JS, all in the browser: the page is
 `nosql/index.html` and the simulation is `nosql/nosql.js`.
 
+## Six neural networks: https://gagagaaaaga.github.io/neural/
+
+An interactive guide to the feedforward, convolutional, recurrent, autoencoder, GAN and
+transformer networks. Each has a working diagram, graphs and its Python code with every
+line explained. The networks are trained in Python and then run in the browser.
+
+- `neural/networks/` the six PyTorch programs, one per network. The page shows these files.
+- `neural/build.py` trains all six and writes `neural/index.html` from `neural/template.html`.
+  Run it after changing a network or the template: `pip install torch scikit-learn`, then
+  `python neural/build.py` (about a minute). Don't edit `neural/index.html` by hand.
+- `neural/app.js` the interactive diagrams and graphs.
+
 ## Outage Resilience Simulator: https://gagagaaaaga.github.io
 
 A walkthrough of a Python simulator showing how multiple servers, availability

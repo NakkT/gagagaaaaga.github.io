@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six neural networks</title>
+<meta name="description" content="An interactive guide to six kinds of neural network: feedforward, convolutional, recurrent, autoencoder, generative adversarial and transformer. Each has a working diagram, a graph and its Python code explained line by line.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0c0c0c,#f3f3f3);--soft:light-dark(#595959,#adadad);--wash:light-dark(#f1f1f1,#1c1c1c);--line:light-dark(#cfcfcf,#3d3d3d);--red:light-dark(#d90429,#b00020);--sign:light-dark(#d90429,#ff5a6e);--mark:light-dark(#ffe1e4,#4a1119);--pos:light-dark(#257de0,#338ced);--neg:light-dark(#f47230,#e76624);--mono:ui-monospace,"SF Mono",Consolas,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,3.8vw,42px)}h3{font-size:18px;line-height:1.3;margin:0}
+p{max-width:66ch;margin:12px 0 0}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.red{background:var(--red);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p{font-size:18px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#fff;border:2px solid #fff}
+nav a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;line-height:1.2}
+nav a:hover,nav a:focus-visible{background:#fff;color:#b00020}
+nav svg{width:100%;fill:none;stroke:currentColor;stroke-width:2}nav svg .f{fill:currentColor;stroke:none}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin:24px 0 0}dt{font-weight:700}dd{margin:2px 0 0;color:var(--soft)}
+.net{padding-top:0}
+.net header{border-top:10px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,5vw,72px)}
+.net header p:first-child{margin-top:0;font-size:18px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);margin-top:28px}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:10px}
+.fig{max-width:540px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font:500 13px Archivo,Arial,sans-serif}svg .s{fill:var(--soft)}svg .m{text-anchor:middle}svg .e{text-anchor:end}svg .b{font-weight:800}
+.wire{stroke:var(--ink);stroke-width:1.5;fill:none}.box{fill:var(--bg);stroke:var(--ink);stroke-width:2}.full{fill:var(--ink)}svg .inv{fill:var(--bg)}
+.dim{opacity:.16}[data-g]{transition:opacity .2s}
+.do{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:20px;padding:14px;background:var(--wash)}
+.try{flex:1 1 100%;margin:0;max-width:none}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=text]{min-height:44px;border:2px solid var(--ink);border-radius:0;background:var(--bg);padding:6px 13px}
+input[type=text]{width:11em}
+button{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.nums{display:flex;flex-wrap:wrap;gap:4px}.nums button{width:44px;padding:0}
+.do label{display:flex;gap:10px;align-items:center;font-weight:600;flex:1 1 230px}
+.do label.fit{flex:0 1 auto}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--ink)}
+output{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:end}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
+.say{min-height:3em;margin-top:14px;font-weight:600}
+.plot{position:relative;max-width:440px;aspect-ratio:1}
+.plot canvas,.plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plot svg{cursor:crosshair}
+.ring{position:absolute;width:52px;height:52px;margin:-26px;display:grid;place-items:center}.ring::after{content:"";width:28px;height:28px;border-radius:50%;border:4px solid var(--ink);outline:2px solid var(--bg);box-shadow:inset 0 0 0 2px var(--bg)}
+#cnn-pad{position:absolute;left:.48%;top:7.45%;width:38.1%;height:49.7%}#cnn-pad.grab{cursor:crosshair}
+.grab{touch-action:none;cursor:grab}
+.bar{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;min-height:28px;font-variant-numeric:tabular-nums}
+.bar span{display:block;height:16px;background:var(--pos);border-radius:0 4px 4px 0;min-width:1px}.bar em{font-style:normal;text-align:end}
+.bar.top{font-weight:800}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
+.parts button{text-align:start;padding:12px;display:flex;flex-direction:column;justify-content:flex-start;border-color:var(--line);font-weight:400;font-size:15px;line-height:1.4}
+.parts b{display:block;font-size:16px;margin-bottom:2px}
+.parts button[aria-pressed=true]{background:var(--mark);color:var(--ink);border-color:var(--sign)}
+.parts button:hover{background:var(--wash);color:var(--ink)}
+.under{margin-top:32px}
+.bartop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.bartop a{color:inherit;font-weight:600}
+.code{margin:10px 0 0;border:2px solid var(--ink);max-height:520px;overflow:auto;font:14px/1.6 var(--mono);padding:10px 0;white-space:pre;position:relative;overscroll-behavior:auto}
+.code div{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);column-gap:2ch;padding:0 14px}
+.code code{font:inherit;white-space:pre-wrap;padding-inline-start:4ch;text-indent:-4ch}
+.code code,.code i{overflow-wrap:anywhere}
+.code i{font-style:normal;color:var(--soft);white-space:pre-wrap}
+.code .head{display:block;font-weight:700;white-space:pre-wrap}.code .gap{display:block;height:1.1em}
+.code .on{background:var(--mark)}.code .on i{color:var(--ink)}
+.last{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);margin-top:32px}
+.last p{margin-top:6px}.last h3:not(:first-child){margin-top:18px}
+.curve svg{display:block;width:100%;height:170px;overflow:visible}
+table{border-collapse:collapse;width:100%;margin-top:20px}th,td{text-align:start;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid rgb(255 255 255/.5)}td a{color:#fff;font-weight:700}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.hero,.net header,.lab,.last{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.code div{display:flex;flex-direction:column-reverse;padding-block:3px}.code i{padding-inline-start:var(--in)}.code{font-size:13px}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}thead{display:none}tr{display:block;border-top:1px solid rgb(255 255 255/.5);padding:10px 0}td{display:block;border:0;padding:2px 0}}
+@media(max-width:480px){dl,.parts{grid-template-columns:minmax(0,1fr)}nav a{padding:9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<section class="band red hero">
+<div><h1>Six neural networks you can take apart</h1>
+<p>A neural network is a program that learns from examples instead of following rules someone wrote. How its parts are connected decides what it is good at. Here are the six best-known forms, each small enough to see all of it at work.</p>
+<p>All six were trained in Python and run live on this page. Change something and the network answers.</p></div>
+<nav aria-label="The six networks">
+<a href="#feedforward"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 25 60 14M20 25 60 40M20 25 60 66M20 55 60 14M20 55 60 40M20 55 60 66M60 14 100 40M60 40H100M60 66 100 40"/><g class="f"><circle cx="20" cy="25" r="7"/><circle cx="20" cy="55" r="7"/><circle cx="60" cy="14" r="7"/><circle cx="60" cy="40" r="7"/><circle cx="60" cy="66" r="7"/><circle cx="100" cy="40" r="7"/></g></svg>Feedforward network</a>
+<a href="#convolutional"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 12H64V68H8ZM22 12V68M36 12V68M50 12V68M8 26H64M8 40H64M8 54H64M36 12 88 32M64 40 88 46"/><path class="f" d="M36 12H64V40H36ZM88 32H102V46H88Z"/></svg>Convolutional network</a>
+<a href="#recurrent"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 46H26M46 46H58M78 46H90M36 70V58M68 70V58M100 70V58M36 34V20M68 34V20M100 34V20"/><path class="f" d="M26 36H46V56H26ZM58 36H78V56H58ZM90 36H110V56H90Z"/></svg>Recurrent network</a>
+<a href="#autoencoder"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 10 54 34V46L20 70ZM100 10 66 34V46L100 70Z"/><path class="f" d="M8 10H16V70H8ZM56 32H64V48H56ZM104 10H112V70H104Z"/></svg>Autoencoder</a>
+<a href="#gan"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M46 28H74M80 44C76 74 44 74 38 50"/><path class="f" d="M32 46 44 48 36 58ZM10 12H46V44H10ZM92 6 114 28 92 50 70 28Z"/></svg>Generative adversarial network</a>
+<a href="#transformer"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M104 60C104 0 14 0 14 60M104 60C104 26 44 26 44 60M104 60C104 42 74 42 74 60"/><path class="f" d="M4 60H24V70H4ZM34 60H54V70H34ZM64 60H84V70H64ZM94 60H114V70H94Z"/></svg>Transformer</a>
+</nav></section>
+
+<section class="band"><h2>Words you will meet</h2>
+<dl>
+<div><dt>Neuron</dt><dd>Adds up the numbers that arrive and passes one number on.</dd></div>
+<div><dt>Weight</dt><dd>How much a connection counts. Learning means changing the weights.</dd></div>
+<div><dt>Layer</dt><dd>A row of neurons that work side by side.</dd></div>
+<div><dt>Activation</dt><dd>A bend applied to each sum, such as Tanh or ReLU. Without it, extra layers would add nothing.</dd></div>
+<div><dt>Loss</dt><dd>One number for how wrong the network is. Lower is better.</dd></div>
+<div><dt>Training</dt><dd>Guess, measure the loss, nudge every weight to lower it. Repeat many times.</dd></div>
+</dl></section>
+
+<section class="band net" id="feedforward"><header><h2>Feedforward network</h2><div>
+<p>The simplest form. Numbers go in on one side, pass through each layer once, and an answer comes out on the other. Nothing loops back and nothing is remembered.</p>
+<p>This one learned to tell whether a dot lies inside a circle. It was never given the formula, only 400 dots with the right answers.</p></div></header>
+<div class="lab"><figure><figcaption>Diagram: the numbers passing through</figcaption><div class="fig" id="ff-net"></div></figure>
+<figure><figcaption>Graph: what it answers for every spot</figcaption><div class="plot" id="ff-map"></div></figure></div>
+<p class="say" id="ff-say" aria-live="polite"></p>
+<div class="do"><p class="try">Drag the ringed dot, then move the training slider back to see the network before it had learned.</p>
+<button type="button" id="ff-play">Play training</button>
+<label for="ff-step">Training step <input type="range" id="ff-step" min="0"><output id="ff-step-o"></output></label>
+<label for="ff-x">x <input type="range" id="ff-x" min="-1" max="1" step="0.01" value="0.35"><output id="ff-x-o"></output></label>
+<label for="ff-y">y <input type="range" id="ff-y" min="-1" max="1" step="0.01" value="0.3"><output id="ff-y-o"></output></label></div>
+<div class="parts" data-net="feedforward">{{parts feedforward}}</div>
+<div class="under"><div class="bartop"><h3>The Python code</h3><span><a href="networks/feedforward.py">feedforward.py</a> &nbsp; <button type="button" class="copy">Copy</button></span></div>
+<div class="code" tabindex="0" aria-label="Code of the feedforward network">{{code feedforward}}</div></div>
+<div class="last"><div><h3>Used for</h3><p>Yes-or-no and how-much questions on tables of numbers, such as prices or risk. It is also a building block inside the other five.</p><h3>Weak spot</h3><p>It treats every input as a separate number, so it does not know that two pixels are neighbors or that one word follows another.</p></div>
+<figure class="curve"><figcaption>Graph: loss during training</figcaption><div id="ff-curve"></div></figure></div></section>
+
+<section class="band net" id="convolutional"><header><h2>Convolutional network</h2><div>
+<p>Made for pictures. A small filter slides over the image and asks the same question at every spot, such as "is there an edge here?" The answers form a new, smaller picture called a feature map.</p>
+<p>This one reads handwritten digits. It got {{accuracy}} right on scans it had never seen.</p></div></header>
+<div class="lab"><figure><figcaption>Diagram: one filter at work</figcaption><div class="fig" style="position:relative"><div id="cnn-net"></div><div id="cnn-pad" class="grab"></div></div></figure>
+<figure><figcaption>Graph: how sure it is of each digit</figcaption><div id="cnn-bars"></div></figure></div>
+<p class="say" id="cnn-say" aria-live="polite"></p>
+<div class="do"><p class="try">Draw on the picture, or load a scan it has never seen. Pick a filter below the picture, then point at a square of the feature map to see where it came from.</p>
+<div class="nums" id="cnn-digits" role="group" aria-label="Load a scan of a digit"></div>
+<button type="button" id="cnn-clear">Clear</button><label class="fit" for="cnn-erase"><input type="checkbox" id="cnn-erase"> Erase</label></div>
+<div class="parts" data-net="convolutional">{{parts convolutional}}</div>
+<div class="under"><div class="bartop"><h3>The Python code</h3><span><a href="networks/convolutional.py">convolutional.py</a> &nbsp; <button type="button" class="copy">Copy</button></span></div>
+<div class="code" tabindex="0" aria-label="Code of the convolutional network">{{code convolutional}}</div></div>
+<div class="last"><div><h3>Used for</h3><p>Finding and naming things in photos, medical scans and video. Larger ones stack many filter layers: edges first, then shapes, then whole objects.</p><h3>Weak spot</h3><p>Each filter sees only a small patch, so linking far-apart parts of a picture takes many layers. It also always picks one of the ten digits, even for a scribble.</p></div>
+<figure class="curve"><figcaption>Graph: loss during training</figcaption><div id="cnn-curve"></div></figure></div></section>
+
+<section class="band net" id="recurrent"><header><h2>Recurrent network</h2><div>
+<p>Made for things that come in order, such as letters, sounds or daily prices. It reads one item at a time and keeps a memory, which it feeds back into itself at every step.</p>
+<p>This one read the names of the days and months, letter by letter, and learned to guess the next letter.</p></div></header>
+<div class="lab"><figure><figcaption>Diagram: the same network, once per letter</figcaption><div class="fig scroll" id="rnn-net"></div></figure>
+<figure><figcaption id="rnn-cap">Graph: chance of each next letter</figcaption><div id="rnn-bars"></div></figure></div>
+<p class="say" id="rnn-say" aria-live="polite"></p>
+<div class="do"><p class="try">Type the start of a day or month. Then wipe the memory and see how the guess falls apart.</p>
+<label class="fit" for="rnn-text">Letters <input type="text" id="rnn-text" value="mar" maxlength="10" spellcheck="false" autocomplete="off" autocapitalize="none"></label>
+<button type="button" id="rnn-add">Add its guess</button>
+<label class="fit" for="rnn-wipe"><input type="checkbox" id="rnn-wipe"> Wipe the memory before the chosen letter</label></div>
+<div class="parts" data-net="recurrent">{{parts recurrent}}</div>
+<div class="under"><div class="bartop"><h3>The Python code</h3><span><a href="networks/recurrent.py">recurrent.py</a> &nbsp; <button type="button" class="copy">Copy</button></span></div>
+<div class="code" tabindex="0" aria-label="Code of the recurrent network">{{code recurrent}}</div></div>
+<div class="last"><div><h3>Used for</h3><p>Speech, handwriting and sensor readings, often in stronger versions called LSTM and GRU that hold on to memories for longer.</p><h3>Weak spot</h3><p>Everything has to fit in one memory, so early items fade in long sequences. It also has to read in order, which makes it slow to train. This one knows only 19 words.</p></div>
+<figure class="curve"><figcaption>Graph: loss during training</figcaption><div id="rnn-curve"></div></figure></div></section>
+
+<section class="band net" id="autoencoder"><header><h2>Autoencoder</h2><div>
+<p>A network that learns to copy its input through a bottleneck. One half squeezes the picture into a tiny code, and the other half rebuilds the picture from that code. To make a good copy, it has to discover what matters.</p>
+<p>This one squeezes 64 pixels into just 2 numbers, so every picture becomes a place on a map.</p></div></header>
+<div class="lab"><figure><figcaption>Diagram: squeeze, then rebuild</figcaption><div class="fig" id="ae-net"></div></figure>
+<figure><figcaption>Graph: where 397 unseen scans land on the map</figcaption><div class="plot" id="ae-map"></div></figure></div>
+<p class="say" id="ae-say" aria-live="polite"></p>
+<div class="do"><p class="try">Drag the ring across the map and watch the decoder draw. Between two digits it draws a blend. Pick a digit to load a scan and see where its kind lives.</p>
+<div class="nums" id="ae-digits" role="group" aria-label="Load a scan of a digit"></div>
+<label for="ae-a">Code 1 <input type="range" id="ae-a" step="0.01"><output id="ae-a-o"></output></label>
+<label for="ae-b">Code 2 <input type="range" id="ae-b" step="0.01"><output id="ae-b-o"></output></label></div>
+<div class="parts" data-net="autoencoder">{{parts autoencoder}}</div>
+<div class="under"><div class="bartop"><h3>The Python code</h3><span><a href="networks/autoencoder.py">autoencoder.py</a> &nbsp; <button type="button" class="copy">Copy</button></span></div>
+<div class="code" tabindex="0" aria-label="Code of the autoencoder">{{code autoencoder}}</div></div>
+<div class="last"><div><h3>Used for</h3><p>Compressing data, cleaning up noisy pictures, and spotting the odd one out: something unusual gets a bad copy.</p><h3>Weak spot</h3><p>The copy loses detail. With only 2 numbers, similar digits overlap on the map and their copies look blurry. More numbers in the code would give sharper copies.</p></div>
+<figure class="curve"><figcaption>Graph: loss during training</figcaption><div id="ae-curve"></div></figure></div></section>
+
+<section class="band net" id="gan"><header><h2>Generative adversarial network</h2><div>
+<p>Two networks in a contest, or GAN for short. The generator makes fakes, and the discriminator tries to tell them from the real thing. Each one's success is the other's lesson, so both improve.</p>
+<p>Here the real data is a ring of dots. The generator starts out clueless and ends up drawing the ring.</p></div></header>
+<div class="lab"><figure><figcaption>Diagram: the forger and the detective</figcaption><div class="fig" id="gan-net"></div></figure>
+<figure><figcaption>Graph: real dots in blue, fakes in orange</figcaption><div class="plot" id="gan-map"></div></figure></div>
+<p class="say" id="gan-say" aria-live="polite"></p>
+<div class="do"><p class="try">Press play and watch the fakes find the ring. The stronger the gray, the more real the detective finds that spot. Change the noise to move the ringed fake.</p>
+<button type="button" id="gan-play">Play training</button>
+<label for="gan-step">Training step <input type="range" id="gan-step" min="0"><output id="gan-step-o"></output></label>
+<label for="gan-a">Noise 1 <input type="range" id="gan-a" min="-2.5" max="2.5" step="0.05" value="0.8"><output id="gan-a-o"></output></label>
+<label for="gan-b">Noise 2 <input type="range" id="gan-b" min="-2.5" max="2.5" step="0.05" value="-0.5"><output id="gan-b-o"></output></label></div>
+<div class="parts" data-net="gan">{{parts gan}}</div>
+<div class="under"><div class="bartop"><h3>The Python code</h3><span><a href="networks/gan.py">gan.py</a> &nbsp; <button type="button" class="copy">Copy</button></span></div>
+<div class="code" tabindex="0" aria-label="Code of the generative adversarial network">{{code gan}}</div></div>
+<div class="last"><div><h3>Used for</h3><p>Making realistic faces, sharpening photos and creating extra training pictures. Many newer image makers use a different method, called diffusion.</p><h3>Weak spot</h3><p>The contest is hard to balance. If one side gets too strong, the other stops learning, and a lazy generator may make the same few fakes again and again.</p></div>
+<figure class="curve"><figcaption>Graph: both losses. Neither wins for good, and that is the goal.</figcaption><div id="gan-curve"></div></figure></div></section>
+
+<section class="band net" id="transformer"><header><h2>Transformer</h2><div>
+<p>The form behind today's chat assistants. Instead of reading in order, every word looks at every other word at the same time and decides which ones matter to it. That is called attention.</p>
+<p>This tiny one answers a question about a sentence: who or what does the last word describe? To answer, that word has to find the right noun.</p></div></header>
+<div class="lab"><figure><figcaption>Diagram: which words does this word look at?</figcaption><div class="fig" id="tf-net"></div></figure>
+<figure><figcaption>Graph: all attention at once</figcaption><div class="fig" id="tf-map"></div><div id="tf-bars" style="margin-top:14px"></div></figure></div>
+<p class="say" id="tf-say" aria-live="polite"></p>
+<div class="do"><p class="try">Change the last word from "hungry" to "broken" and watch its attention jump to the other noun. Click any word on the left to see where it looks.</p>
+<label class="fit" for="tf-animal">Animal <select id="tf-animal"></select></label>
+<label class="fit" for="tf-verb">Verb <select id="tf-verb"></select></label>
+<label class="fit" for="tf-object">Object <select id="tf-object"></select></label>
+<label class="fit" for="tf-end">Last word <select id="tf-end"></select></label>
+<button type="button" id="tf-swap">Swap the two nouns</button></div>
+<div class="parts" data-net="transformer">{{parts transformer}}</div>
+<div class="under"><div class="bartop"><h3>The Python code</h3><span><a href="networks/transformer.py">transformer.py</a> &nbsp; <button type="button" class="copy">Copy</button></span></div>
+<div class="code" tabindex="0" aria-label="Code of the transformer">{{code transformer}}</div></div>
+<div class="last"><div><h3>Used for</h3><p>Chat assistants, translation, and more and more work with pictures and sound. The large ones stack dozens of these layers, and each layer looks in many ways at once.</p><h3>Weak spot</h3><p>Comparing every word with every other word gets expensive for long texts. Attention is also a clue, not proof: trained from other random starts, this network often gave the same answers with messier attention. This is one of the tidy runs.</p></div>
+<figure class="curve"><figcaption>Graph: loss during training</figcaption><div id="tf-curve"></div></figure></div></section>
+
+<section class="band red"><h2>Which one for which job?</h2>
+<table><thead><tr><th>Network<th>Its one big idea<th>Reach for it when</thead><tbody>
+<tr><td><a href="#feedforward">Feedforward</a></td><td>Straight through, layer by layer</td><td>your data is a row of separate numbers</td></tr>
+<tr><td><a href="#convolutional">Convolutional</a></td><td>One small filter, used everywhere</td><td>neighbors matter, as in pictures</td></tr>
+<tr><td><a href="#recurrent">Recurrent</a></td><td>A memory that loops back</td><td>data arrives in order, bit by bit</td></tr>
+<tr><td><a href="#autoencoder">Autoencoder</a></td><td>Copy through a bottleneck</td><td>you have no labels and want the essence</td></tr>
+<tr><td><a href="#gan">GAN</a></td><td>Two networks in a contest</td><td>you want to make new, realistic examples</td></tr>
+<tr><td><a href="#transformer">Transformer</a></td><td>Everything looks at everything</td><td>meaning depends on far-apart pieces, as in language</td></tr>
+</tbody></table>
+<p>The diagrams and graphs show real trained networks, not drawings of them. The circle, the ring and the sentences are made-up practice data. The digit scans come from the handwritten digits set in scikit-learn.</p></section>
+
+<script type="application/json" id="data">{{data}}</script>
+<script src="app.js"></script></body></html>
