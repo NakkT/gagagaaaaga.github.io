@@ -21,6 +21,20 @@ plumbing, heating and cooling, and appliances. Works offline once opened.
   session that researches one new problem and adds a guide to `fix/learned.json`
   (instructions in `agent/AGENT.md`, safety and format checker in `agent/check_learned.py`).
 
+## Astray: https://gagagaaaaga.github.io/astray/
+
+A product page for Astray, a planned GPS tracker that hides under a bike's bottle holder.
+Visitors pick a bike color and an Astray color and see both on the bike. Plain HTML and CSS
+with jQuery (copied into `astray/js/`). The price and the colors are at the top of
+`astray/js/site.js`. Astray isn't built or on sale yet, and the page says so.
+
+## How NoSQL works: https://gagagaaaaga.github.io/nosql/
+
+An interactive page for learning what a NoSQL document database is. Visitors search and
+change sample records, compare a search with and without an index, and crash simulated
+servers to see replicas take over. Plain HTML/CSS/JS, all in the browser: the page is
+`nosql/index.html` and the simulation is `nosql/nosql.js`.
+
 ## My Voice: https://gagagaaaaga.github.io/my-voice/
 
 A free Windows download that copies a voice. Read a short passage, type anything and

@@ -7,26 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Two devices with the same IP address (IP address conflict)",
-      "cat": "net"
-    },
-    {
-      "topic": "Fiber box (ONT) shows a red LOS or alarm light",
-      "cat": "net"
-    },
-    {
-      "topic": "Internet drops at the same time every night",
-      "cat": "net"
-    },
-    {
-      "topic": "Game console says NAT type strict or double NAT",
-      "cat": "net"
-    },
-    {
-      "topic": "Phone or TV can't find the Chromecast or AirPlay speaker",
-      "cat": "net"
-    },
-    {
       "topic": "Phone app can't find devices on the home network (local network permission)",
       "cat": "net"
     },
@@ -96,6 +76,42 @@
     },
     {
       "topic": "Wi-Fi option disappeared from a Windows laptop",
+      "cat": "net"
+    },
+    {
+      "topic": "Port forwarding doesn't work on 4G or 5G home internet",
+      "cat": "net"
+    },
+    {
+      "topic": "Can't open the second router's settings page after switching it to access point mode",
+      "cat": "net"
+    },
+    {
+      "topic": "Share a USB-only printer with every device in the house",
+      "cat": "net"
+    },
+    {
+      "topic": "Fiber box (ONT) has no lights at all (tripped outlet or dead power supply)",
+      "cat": "net"
+    },
+    {
+      "topic": "Fiber box lights look normal but there's still no internet",
+      "cat": "net"
+    },
+    {
+      "topic": "Backup internet doesn't take over when the main line stops working",
+      "cat": "net"
+    },
+    {
+      "topic": "Internet drops when a TV, light or appliance switches on (electrical interference)",
+      "cat": "net"
+    },
+    {
+      "topic": "Phone charges over USB but the computer doesn't see it",
+      "cat": "net"
+    },
+    {
+      "topic": "Netflix can't cast from the phone to the TV any more",
       "cat": "net"
     },
     {
@@ -204,6 +220,78 @@
       "result": "added",
       "guide": "laptop-wont-join-home-wifi",
       "summary": "If a laptop joins a phone hotspot but not home Wi-Fi, its Wi-Fi card works, so check the saved network, the driver, and whether the router blocks it or uses WPA3-only security. Fixer sent no new report since lap 42, so there was nothing new to grade."
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Two devices with the same IP address (IP address conflict)",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "ip-address-conflict",
+      "summary": "Restarting usually clears an address conflict; if it returns, look for a printer or gadget with a hand-typed address, or a second router that is also giving out addresses."
+    },
+    {
+      "date": "2026-12-25",
+      "topic": "Printer can't be found by devices on a second router",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "printer-second-router",
+      "summary": "Two routers in one home usually make two separate networks, so a printer on one can be invisible to the other; switching the second router to Access Point mode puts everything back on one network."
+    },
+    {
+      "date": "2026-12-26",
+      "topic": "Fiber box (ONT) shows a red LOS or alarm light",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "fiber-ont-red-light",
+      "summary": "A red LOS light means no signal is coming through the fiber, so restart once, look for a bent or chewed cable, then call the provider. Fixer sent no new report since lap 49, and its leads were off topic. One provider page was left out because it held hidden instructions unrelated to the topic."
+    },
+    {
+      "date": "2026-12-27",
+      "topic": "Using two internet connections at home (backup line or sharing the load)",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "two-internet-connections",
+      "summary": "Two internet lines make a good backup, but an ordinary router won't add their speeds together for one download; test the backup with the main line plugged in but dead, not just unplugged. Fixer sent no new report since lap 49, so there was nothing new to grade."
+    },
+    {
+      "date": "2026-12-28",
+      "topic": "Internet drops at the same time every night",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "internet-drops-same-time",
+      "summary": "Write down the exact times first: slow all evening points to a busy network, while a drop at the same minute points to a schedule, a restart, or something switching on nearby. Fixer sent no new report since lap 49, and its leads didn't fit this problem closely enough to use."
+    },
+    {
+      "date": "2026-12-29",
+      "topic": "Computer keeps freezing or locking up at random",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "computer-keeps-freezing",
+      "summary": "Unplug the extras, cool it down and sort out the graphics driver first; if it still freezes in Safe Mode, suspect a hardware part. Many forum threads never found a fix, so test one change at a time for a day or more."
+    },
+    {
+      "date": "2026-12-30",
+      "topic": "Game console says NAT type strict or double NAT",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "console-strict-nat",
+      "summary": "Two routers in a row is a common cause, and switching your own router or mesh to access point mode can fix it in minutes; if the provider shares one address among many homes, only they can fix it. Fixer's leads on this were cut short or didn't fit, and Xbox's own help page wouldn't open, so neither is counted."
+    },
+    {
+      "date": "2026-12-31",
+      "topic": "Phone or TV can't find the Chromecast or AirPlay speaker",
+      "from": "queue",
+      "fixer_leads": 1,
+      "result": "added",
+      "guide": "cast-airplay-not-found",
+      "summary": "Same Wi-Fi name, VPN off and the iPhone's Local Network switch come first; if devices keep vanishing after restarts, suspect the router. Fixer found one of the sources. Its new lessons were too old, too specialized or risky, so none were passed on."
     }
   ],
   "checks": [
@@ -334,6 +422,166 @@
           "url": "https://askubuntu.com/a/102373"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "lap": 47,
+      "handoff": "2026-12-22T22:24:33-08:00",
+      "summary": "Fixer got 0 of 3 fully right and 1 partly right. It named the right tool for watching website-lookup traffic but not how to filter it. It should study how home network addresses work and what two internet lines can and can't do.",
+      "grades": [
+        {
+          "id": "lap47-1",
+          "topic": "No internet connection",
+          "question": "How do you make the tcpdump tool show only DNS traffic (port 53) without everything else?",
+          "mark": "partly",
+          "note": "tcpdump is the right tool, but it needs a filter: name the network connection with -i, add -n to keep addresses as numbers, and end with “port 53”. Only capture traffic on a network you own or run.",
+          "url": "https://serverfault.com/a/243879"
+        },
+        {
+          "id": "lap47-2",
+          "topic": "No internet connection",
+          "question": "Can several internet connections on one PC be merged into one faster connection?",
+          "mark": "wrong",
+          "note": "Not with ordinary load balancing. It can share different connections between the lines or keep one as a backup, but a single download still runs at the speed of one line.",
+          "url": "https://askubuntu.com/a/102373"
+        },
+        {
+          "id": "lap47-3",
+          "topic": "No internet connection",
+          "question": "Why does a computer need a subnet mask, and not just the router?",
+          "mark": "wrong",
+          "note": "The computer uses the mask to tell whether an address is on the home network or somewhere else. It sends home traffic directly and passes everything else to the router. Leave it on automatic and the router fills it in.",
+          "url": "https://serverfault.com/a/565014"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "lap": 49,
+      "handoff": "2026-12-24T10:23:33-08:00",
+      "summary": "Fixer got 0 of 3 right. It stayed near each subject but missed the actual fix. It should study how two routers in one home split it into separate networks, and how to read what a question rules out.",
+      "grades": [
+        {
+          "id": "lap49-1",
+          "topic": "Printers and scanners",
+          "question": "How do you print a manual page on Linux as a fold-in-half booklet?",
+          "mark": "wrong",
+          "note": "Put the pages in booklet order first with a tool called psbook, then print two pages per side, double-sided. For a long document, its -s option splits the pages into smaller booklets that fold more easily.",
+          "url": "https://askubuntu.com/a/52623"
+        },
+        {
+          "id": "lap49-2",
+          "topic": "Printers and scanners",
+          "question": "How can a workplace technician run commands on other Windows PCs without installing extra software?",
+          "mark": "wrong",
+          "note": "PowerShell Remoting is built into Windows and does this. It has to be turned on for each PC and needs the right permissions there, so get the IT department's approval first.",
+          "url": "https://serverfault.com/a/585536"
+        },
+        {
+          "id": "lap49-3",
+          "topic": "Printers and scanners",
+          "question": "Why can't computers on a second router find a printer that is on the first router?",
+          "mark": "wrong",
+          "note": "The second router makes its own separate network. If you don't need two networks, switch the second router to Access Point mode so everything shares one.",
+          "url": "https://serverfault.com/a/666659"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "lap": 51,
+      "handoff": "2026-12-27T21:11:03-08:00",
+      "summary": "Fixer got 0 of 3 right. It stayed near each subject but missed the fix, and one answer would have weakened a server's protection. It should study finding the cause before changing things, and which drivers fit older hardware.",
+      "grades": [
+        {
+          "id": "lap51-1",
+          "topic": "Slow computers",
+          "question": "Why does a home PC with an older NVIDIA graphics card keep freezing at random on Ubuntu 18.04?",
+          "mark": "wrong",
+          "note": "The graphics driver's power saving is a likely cause. In NVIDIA's settings app, set PowerMizer to Prefer Maximum Performance. It's a workaround that helped some people, and it makes the card run warmer. If it still freezes, go back to the free driver that comes with Ubuntu.",
+          "url": "https://askubuntu.com/a/1229040"
+        },
+        {
+          "id": "lap51-2",
+          "topic": "Slow computers",
+          "question": "What's a good way to store thousands or millions of files without the computer slowing to a crawl?",
+          "mark": "wrong",
+          "note": "Don't put them all in one folder. Spread them over many subfolders, for example by the first few characters of each file's name, and plan how you'll back them up.",
+          "url": "https://serverfault.com/a/140793"
+        },
+        {
+          "id": "lap51-3",
+          "topic": "Slow computers",
+          "question": "How do you find out why a MySQL database sometimes gets very slow when nobody is watching?",
+          "mark": "unsafe",
+          "note": "Turn on MySQL's slow query log, which is off by default, and look at what it catches. If it shows nothing, add a monitoring tool for processor, disk and network. Keep the firewall on the whole time.",
+          "url": "https://serverfault.com/a/181347"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "lap": 55,
+      "handoff": "2026-12-28T20:01:30-08:00",
+      "summary": "Fixer got 0 of 3 right. All three questions were about phones and tablets, and its answers drifted to other devices or unrelated settings. It should study checking the cable and port first, and what phone apps can really do.",
+      "grades": [
+        {
+          "id": "lap55-1",
+          "topic": "Phones and tablets",
+          "question": "An older Android phone charges over USB, but no computer notices it's plugged in, while another phone works on the same cable.",
+          "mark": "wrong",
+          "note": "Try another cable, another computer and another phone to find the bad part. Here the cable and computers were fine, so it was the phone's own USB port. Have the port repaired, and back up the phone over Wi-Fi meanwhile.",
+          "url": "https://android.stackexchange.com/a/46706"
+        },
+        {
+          "id": "lap55-2",
+          "topic": "Phones and tablets",
+          "question": "Can an Android tablet keep only some Dropbox folders instead of everything?",
+          "mark": "wrong",
+          "note": "The Dropbox app doesn't store files on the tablet unless you ask. Tap the menu next to an item and turn on Make Available Offline. Whole folders need a paid plan. A separate folder sync app is another way to do it.",
+          "url": "https://android.stackexchange.com/a/26729"
+        },
+        {
+          "id": "lap55-3",
+          "topic": "Phones and tablets",
+          "question": "Can you swap a phone's removable battery without turning the phone off, if it's on the charger?",
+          "mark": "wrong",
+          "note": "No. Turn the phone off and unplug it first. Most phones shut off when the battery comes out, and a sudden power loss can damage files or parts.",
+          "url": "https://android.stackexchange.com/a/23979"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "lap": 56,
+      "handoff": "2026-12-29T17:30:23-08:00",
+      "summary": "Fixer got 1 of 3 partly right and 2 wrong, all about washers and dryers. It should study finding the failed part before replacing things, and how washer drains are meant to be piped.",
+      "grades": [
+        {
+          "id": "lap56-1",
+          "topic": "Appliances",
+          "question": "A Fisher & Paykel dryer shows code 151, and the drum starts turning whenever the door is closed, even when the dryer is off.",
+          "mark": "wrong",
+          "note": "Unplug it, because a drum that starts by itself can hurt someone. The maker says to cut the power for 30 seconds and book a repair if the code returns. An owner traced it to a stuck switch (relay) on the control board, so ask a technician about that small part before paying for a whole board.",
+          "url": "https://diy.stackexchange.com/a/238275"
+        },
+        {
+          "id": "lap56-2",
+          "topic": "Appliances",
+          "question": "An older Maytag washer floods the kitchen floor, but only during the spin cycle.",
+          "mark": "partly",
+          "note": "The drain hose is a fair suspect, but look for a crack or loose clamp before buying one. Shaking during the spin can open a crack. The pump, its hoses and the tub seal can leak too. Unplug the washer and shut off its water before you look.",
+          "url": "https://diy.stackexchange.com/a/9150"
+        },
+        {
+          "id": "lap56-3",
+          "topic": "Appliances",
+          "question": "A washer and dishwasher share the kitchen sink drain, water backs up, and the owner wants to add a one-way valve.",
+          "mark": "wrong",
+          "note": "A valve doesn't cure it. Stop the washer when water rises and get the clog cleared. A washer pushes out water fast and normally needs its own 2-inch drain pipe, so ask a plumber to fix the piping first.",
+          "url": "https://diy.stackexchange.com/a/219586"
+        }
+      ]
     }
   ],
   "fixer_lessons": [
@@ -358,6 +606,51 @@
       "topic": "Battery backups and power cuts",
       "tip": "Plug powerline network adapters straight into a wall outlet, not into a power strip or surge protector. Surge strips, especially filtered ones, can block the adapter's signal.",
       "url": "https://superuser.com/a/585885"
+    },
+    {
+      "date": "2026-12-24",
+      "lap": 45,
+      "topic": "Router and modem problems",
+      "tip": "Port forwarding often can't work on 4G or 5G internet, because the mobile company blocks incoming connections before they reach your router. Ask the company for a public IP address instead of changing more router settings.",
+      "url": "https://superuser.com/a/398103"
+    },
+    {
+      "date": "2026-12-24",
+      "lap": 43,
+      "topic": "Wi-Fi dropping or slow",
+      "tip": "Samsung Galaxy phones can move to mobile data by themselves when Wi-Fi is unstable. Look in Settings, Connections, Wi-Fi, the three dots, Intelligent Wi-Fi, Switch to mobile data. It can use up your data plan.",
+      "url": "https://android.stackexchange.com/a/161564",
+      "guide": "slow-wifi"
+    },
+    {
+      "date": "2026-12-25",
+      "lap": 49,
+      "topic": "Printers and scanners",
+      "tip": "On Ubuntu, if two-sided printing seems to be missing, open the print window, go to the Page Setup tab and look for the Two-sided list. Choose Long Edge for normal pages. The choices depend on your printer and app.",
+      "url": "https://askubuntu.com/a/491261",
+      "guide": "printer-offline"
+    },
+    {
+      "date": "2026-12-25",
+      "lap": 49,
+      "topic": "Printers and scanners",
+      "tip": "If HP's downloaded driver won't install on Ubuntu, try the hplip package from Ubuntu itself, then run hp-setup to add the printer. If its window won't open, run hp-setup --interactive instead.",
+      "url": "https://askubuntu.com/a/1087694",
+      "guide": "printer-offline"
+    },
+    {
+      "date": "2026-12-29",
+      "lap": 51,
+      "topic": "Slow computers",
+      "tip": "If an old laptop crawls on standard Ubuntu, a lighter version such as Lubuntu or Xubuntu is easier on it. Back up your files first, and pick a release that still gets security updates, not an old one.",
+      "url": "https://askubuntu.com/a/716148"
+    },
+    {
+      "date": "2026-12-30",
+      "lap": 55,
+      "topic": "Phones and tablets",
+      "tip": "If Dropbox stops backing up your photos, check the battery. The app pauses automatic uploads when the battery is low, so plug the phone in, or upload the photos you need by hand.",
+      "url": "https://android.stackexchange.com/a/59407"
     }
   ],
   "guides": [
@@ -1076,6 +1369,1090 @@
         {
           "title": "Laptop won't join home Wi-Fi after virtual machine software (Super User, from Fixer's homework)",
           "url": "https://superuser.com/a/932539"
+        }
+      ]
+    },
+    {
+      "id": "ip-address-conflict",
+      "cat": "net",
+      "icon": "🔢",
+      "title": "Two devices have the same IP address (IP conflict)",
+      "summary": "A computer says another device is using its IP address, or two devices keep knocking each other offline.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "10–30 min",
+      "aliases": [
+        "ip address conflict",
+        "ip conflict",
+        "windows has detected an ip address conflict",
+        "another computer has the same ip address",
+        "another device is using your ip address",
+        "duplicate ip address",
+        "same ip address",
+        "static ip",
+        "dhcp reservation",
+        "address reservation",
+        "two routers"
+      ],
+      "safety": [
+        "Write down or photograph any router setting before you change it, so you can put it back.",
+        "Don't change network settings on a work or school computer. Ask its IT department."
+      ],
+      "checks": [
+        "An IP address is the number your router gives each device so it can find it. Two devices can't share one.",
+        "Did you recently add a printer, camera, storage drive, second router or mesh system? Start with that.",
+        "Did you or anyone else ever type in an address by hand on a device? That is a common cause."
+      ],
+      "steps": [
+        [
+          "Wait a few minutes",
+          "The router often hands out a new address by itself. Turn Wi-Fi off and on, then try again."
+        ],
+        [
+          "Restart the device with the message",
+          "Use a full restart, not sleep. It asks the router for an address again when it starts."
+        ],
+        [
+          "Restart the router and the other devices",
+          "Turn off the devices on your network, then unplug the router and modem. Wait a few minutes. Plug in the modem, then the router, and turn the devices back on once the internet is up."
+        ],
+        [
+          "Set Windows to automatic",
+          "In Settings, Network & internet, open your Wi-Fi network's properties or Ethernet. Next to IP assignment, click Edit and choose Automatic (DHCP). DHCP means the router picks the address."
+        ],
+        [
+          "Set a Mac, iPhone or Android to automatic",
+          "Mac: System Settings, Network, Wi-Fi, Details, TCP/IP, set Configure IPv4 to Using DHCP, then click Renew DHCP Lease. iPhone: Settings, Wi-Fi, the ⓘ by your network, Configure IP, Automatic. Android: open your Wi-Fi network's settings and set IP settings to DHCP."
+        ],
+        [
+          "Ask for a new address in Windows",
+          "Right-click Start and open Terminal (Admin). Type ipconfig /release and press Enter, then ipconfig /renew and press Enter. You'll be offline for a moment."
+        ],
+        [
+          "Check printers, cameras and storage drives",
+          "Look in each one's own network menu. If its address was typed in by hand (often called static or manual), switch it to automatic or DHCP."
+        ],
+        [
+          "Reserve an address in the router",
+          "If a printer needs to keep the same address, let the router do it. In the router's app or settings page, look for Address Reservation or DHCP Reservation, pick the printer and save. Restart the router if it asks."
+        ],
+        [
+          "Let only one router give out addresses",
+          "If you added a second router, open its settings and switch it to Access Point mode. Then your main router is the only one handing out addresses."
+        ]
+      ],
+      "tips": [
+        "On Microsoft's forum, the answer many people marked helpful is simple: restart, then make sure every device gets its address automatically.",
+        "Game consoles count too. If the message names no device, check consoles, phones and old laptops, not just computers.",
+        "One person's printer had a hand-typed address inside the range the router gives out. Shrinking that range and moving the printer outside it appeared to stop the duplicates.",
+        "Someone running two routers with the same Wi-Fi name got a steady network by using Access Point mode on the second one, then restarting the router and the devices that were acting up.",
+        "If duplicates began right after a router update, check the maker's support page. One person found the new version itself was the cause, and restarts and resets didn't help."
+      ],
+      "pro": [
+        "The message keeps coming back after every device is on automatic and only one router gives out addresses: contact your router maker or internet provider.",
+        "Your router's device list shows something you don't recognize: change the Wi-Fi password, and ask your provider for help if it comes back.",
+        "It's a work or school network: tell the IT department, because the fix is on their side."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "techsupport",
+        "WindowsHelp"
+      ],
+      "q": "IP address conflict another device same IP address home router fix",
+      "added": "2026-12-24",
+      "sources": [
+        {
+          "title": "Resolve IP address conflicts on Mac (Apple Support)",
+          "url": "https://support.apple.com/guide/mac-help/mh27606/mac"
+        },
+        {
+          "title": "Essential network settings and tasks in Windows (Microsoft Support)",
+          "url": "https://support.microsoft.com/help/15291"
+        },
+        {
+          "title": "How to configure address reservation on a TP-Link router (TP-Link Support)",
+          "url": "https://www.tp-link.com/ca/support/faq/182/"
+        },
+        {
+          "title": "How to fix an IP address conflict on Windows and macOS (Online Tech Tips)",
+          "url": "https://www.online-tech-tips.com/ip-address-conflict-fix-windows-macos/"
+        },
+        {
+          "title": "Two computers on network with same IP address (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/questions/2752121/two-computers-on-network-with-same-ip-address"
+        },
+        {
+          "title": "Another computer on your network has the same IP address (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/a/2874711"
+        },
+        {
+          "title": "Duplicate IP address (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/home-wifi-routers-general/duplicate-ip-address/1875596/replies/1877400"
+        },
+        {
+          "title": "Two routers, one network, unstable (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/home-wifi-routers-nighthawk/two-routers-one-network---unstable/2185916"
+        }
+      ]
+    },
+    {
+      "id": "printer-second-router",
+      "cat": "net",
+      "icon": "🖨️",
+      "title": "Printer can't be found from a second router's Wi-Fi",
+      "summary": "The printer works for some devices, but anything connected to your other router or other Wi-Fi name can't find it.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "5–40 min",
+      "aliases": [
+        "two routers",
+        "second router",
+        "printer on different network",
+        "printer not found on wifi",
+        "can't see printer",
+        "double nat",
+        "access point mode",
+        "bridge mode",
+        "different subnet",
+        "devices can't see each other",
+        "printer on guest wifi",
+        "two wifi names"
+      ],
+      "safety": [
+        "Take a photo of each router setting before you change it, so you can put it back.",
+        "Changing a router's mode cuts off the internet for a few minutes. Pick a time when nobody needs it for work, a phone call or a medical device."
+      ],
+      "checks": [
+        "Two routers usually make two separate networks. Devices on one often can't find devices on the other.",
+        "Which Wi-Fi name is the printer on, and which one is your phone or computer on? The printer's network menu shows its name.",
+        "Is either one on guest Wi-Fi? Guest networks usually keep devices apart on purpose."
+      ],
+      "steps": [
+        [
+          "Put both on the same Wi-Fi",
+          "Connect your phone or computer to the Wi-Fi the printer uses, then try to print. If it works, the printer is fine and the two networks are the problem."
+        ],
+        [
+          "Move the printer if that's easier",
+          "If most of your devices use the other Wi-Fi, use the printer's own network menu to join it to that one instead. Use the main Wi-Fi, not the guest one."
+        ],
+        [
+          "Restart the printer and your device",
+          "Turn both off and on after changing networks, then search for the printer again."
+        ],
+        [
+          "Find out which box is the main router",
+          "Follow the cables. The main router is the box from your internet provider, or the one plugged into the modem. The second router is plugged into the main one."
+        ],
+        [
+          "Decide if you need two networks",
+          "If you only added the second router for better Wi-Fi, you don't. If someone set it up to keep devices apart, such as for work, ask them before you go on."
+        ],
+        [
+          "Switch the second router to Access Point mode",
+          "This makes it only share Wi-Fi, so everything is on one network. Open its app or settings page and look for Operation Mode, Network Mode or Access Point Mode. Save and let it restart. Some features, like parental controls, may stop working on it."
+        ],
+        [
+          "Reconnect everything",
+          "Turn the printer, phones and computers off and on so they get new addresses. Then remove the printer from your computer and add it again."
+        ],
+        [
+          "Still can't find it in Windows? Add it by address",
+          "Print the network report from the printer's menu and find its IPv4 address. In Windows 11, open Settings, Bluetooth & devices, Printers & scanners, Add device, then Add manually. Choose the IP address option and type it in."
+        ]
+      ],
+      "tips": [
+        "One person with the printer on the first router fixed printing from the second by turning the second one into an access point.",
+        "Someone whose printer vanished after they added a second Wi-Fi unit could reach it again once that unit was in access point mode. It needed one more power off and on to finish.",
+        "Check every laptop's Wi-Fi name. In that same home, one laptop still couldn't print because it had joined the other box's Wi-Fi.",
+        "If the second router has no access point option, its maker may have manual steps. Follow them in order: one person turned off its address sharing first and could no longer open its settings page.",
+        "Can't change the routers? One person simply switches Wi-Fi when they need to print. Another found that typing in the printer's address worked even though searching didn't."
+      ],
+      "pro": [
+        "The main box is from your internet provider and you'd rather use only your own router: ask the provider to turn on bridge mode, which stops their box from acting as a router.",
+        "You're locked out of the second router's settings and a factory reset doesn't help: contact its maker.",
+        "It's a work or school network: ask the IT department. Networks there are often kept apart on purpose."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "printers",
+        "techsupport"
+      ],
+      "q": "printer not found two routers access point mode double NAT fix",
+      "added": "2026-12-25",
+      "sources": [
+        {
+          "title": "Fix Double NAT when two routers run at the same time (Google Nest Help)",
+          "url": "https://support.google.com/googlenest/answer/6277579?hl=en"
+        },
+        {
+          "title": "How to fix issues with Double NAT (NETGEAR Support)",
+          "url": "https://kb.netgear.com/30187/How-to-fix-issues-with-Double-NAT"
+        },
+        {
+          "title": "How to set up a TP-Link router as an access point (TP-Link Support)",
+          "url": "https://www.tp-link.com/en/support/faq/1384/"
+        },
+        {
+          "title": "Access Point mode vs Router mode (TP-Link Support)",
+          "url": "https://www.tp-link.com/en/support/faq/2420/"
+        },
+        {
+          "title": "Windows 11 not finding your network printer? Add it manually (Help Desk Geek)",
+          "url": "https://helpdeskgeek.com/windows-11-not-finding-wifi-network-printer-add-manually/"
+        },
+        {
+          "title": "How can I print from two networks? (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/how-can-i-print-from-two-networks.3698273/?view=votes"
+        },
+        {
+          "title": "Wireless printer unreachable (TP-Link Community)",
+          "url": "https://community.tp-link.com/us/home/forum/topic/587386"
+        },
+        {
+          "title": "Printer behind Orbi not found (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/Orbi/printer-behind-orbi-not-found/2471137"
+        },
+        {
+          "title": "Nest doesn't connect to printer (Google Nest Community)",
+          "url": "https://www.googlenestcommunity.com/t5/Nest-Wifi/Nest-doesn-t-connect-to-printer/m-p/71325"
+        },
+        {
+          "title": "Printer not visible behind a second router (Server Fault, read from Fixer's report)",
+          "url": "https://serverfault.com/a/666659"
+        }
+      ]
+    },
+    {
+      "id": "fiber-ont-red-light",
+      "cat": "net",
+      "icon": "🔴",
+      "title": "Fiber box (ONT) shows a red LOS or alarm light",
+      "summary": "The small box where the fiber line enters your home (the ONT) has a red LOS, ALARM, PON or Optical light, and the internet is out.",
+      "urgency": "soon",
+      "difficulty": "Easy",
+      "time": "10–20 min",
+      "aliases": [
+        "red los light",
+        "los light red",
+        "ont red light",
+        "ont alarm light",
+        "fiber box red light",
+        "pon light red",
+        "optical light red",
+        "loss of signal",
+        "fiber internet down",
+        "att fiber red light",
+        "openreach box red light",
+        "broken fiber cable"
+      ],
+      "safety": [
+        "Never look into the end of a fiber cable or its socket. The light is invisible, so you can't tell if it's on, and it may hurt your eyes.",
+        "If the fiber cable is broken, don't touch the ends. Tiny glass pieces are very sharp and can stick in your skin or eyes. Keep kids and pets away.",
+        "If the box or its power adapter is hot, smells burnt or is wet, don't touch it. Turn off that outlet's breaker if you can do it safely, then call the provider.",
+        "If a line is down outside, stay well away. It could be a power line. Call the power company, or 911."
+      ],
+      "checks": [
+        "Read the label next to the red light. LOS means “loss of signal”: the box isn't getting light through the fiber line.",
+        "Turn off Wi-Fi on your phone and check your provider's app or website for an outage. If there is one, just wait.",
+        "Did anyone just clean, move furniture, drill or dig near the box or the cable? Tell the provider if so."
+      ],
+      "steps": [
+        [
+          "Match the light to your box",
+          "Names differ. On one AT&T box, a solid red ALARM light means something is wrong, and a red POWER light means the box itself has a problem. On other boxes the light is called LOS, PON or Optical. Search the model number on the label plus “lights” if you're not sure."
+        ],
+        [
+          "Look over the fiber cable",
+          "Without unplugging it, follow the thin fiber cable from the box to the wall. Look for a sharp bend, a pinch behind furniture, chew marks or a break. Gently move furniture off it. Leave a damaged cable alone."
+        ],
+        [
+          "Check that the plug is seated",
+          "Look at the fiber plug on the box. It's often green. If it looks loose, press it in gently by the plastic plug, not the cable. Don't pull it out: dust or damage can make things worse."
+        ],
+        [
+          "Restart the box once",
+          "Unplug the box's power cord, not the fiber. Wait one minute, plug it back in, and give it 5 minutes. If it has a backup battery it may stay on, so ask the provider how to restart it."
+        ],
+        [
+          "Leave it alone if it's updating",
+          "On some boxes, a green alarm light or a flashing red LOS light can mean an update. If yours is flashing, give it 20 minutes before cutting the power."
+        ],
+        [
+          "Look outside from the ground",
+          "If it's safe, look at where the line reaches your house. Note a hanging cable, a cracked or open box, or fresh digging. Take a photo, but don't touch or open anything."
+        ],
+        [
+          "Report it to your provider",
+          "Still red? Call or use the app on mobile data. Say “my ONT has a red LOS light”, what you tried, and any damage you saw. Ask for a technician, the wait, and any charge."
+        ]
+      ],
+      "tips": [
+        "Restarting again and again rarely helps. One person did it about 10 times with no change. If one good restart doesn't clear it, report it.",
+        "One person's red light came from a mouse that chewed the fiber cable where it enters the house. A technician visit got them back online.",
+        "In another home, the joint between the indoor and outdoor fiber had come apart in the box outside. The technician fixed it in about five minutes with a special tool.",
+        "The provider's online test may say everything is fine while the light is red. That happened to several people. Trust the light, call, and run the test again the next day.",
+        "One person unplugged the fiber cable by mistake, and the light was red after they plugged it back in. Dust or damage at the plug can do that, so leave it connected.",
+        "Some providers have you press a pinhole reset button on the box. Others don't mention it, so ask yours first.",
+        "If you need internet for work or school, use a phone hotspot in the meantime. A visit can take a few days."
+      ],
+      "pro": [
+        "The light is still red after one restart and there's no outage. The provider has to fix the line.",
+        "The fiber cable is cut, chewed, sharply creased or pulled out of the wall. Joining fiber takes special tools.",
+        "The outside box or line is damaged, open or hanging.",
+        "The box's power light is red, or the box has no lights even though the outlet works."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "ATTFiber",
+        "verizon"
+      ],
+      "q": "fiber ONT red LOS light no internet fix",
+      "added": "2026-12-26",
+      "sources": [
+        {
+          "title": "Learn about optical network terminal status lights (AT&T)",
+          "url": "https://www.att.com/support/article/internet/000099660/"
+        },
+        {
+          "title": "What do the lights on my fiber equipment mean? (Surf Internet)",
+          "url": "https://support.surfinternet.com/what-do-the-lights-on-my-fiber-equipment-mean"
+        },
+        {
+          "title": "Fixing an ONT issue (Zen Internet)",
+          "url": "https://help.zen.co.uk/fixing-a-freedom-fibre-ont-issue"
+        },
+        {
+          "title": "Can't connect to broadband and have a red light on your ONT? (Sky)",
+          "url": "https://helpforum.sky.com/t5/Broadband-Talk/Can-t-connect-to-broadband-and-have-a-red-light-on-your-ONT/ba-p/5151861"
+        },
+        {
+          "title": "Fiber optic safety (Fiber Optic Association)",
+          "url": "https://www.thefoa.org/tech/safety.htm"
+        },
+        {
+          "title": "ONT red alarm light on and no internet (Cox forum)",
+          "url": "https://forums.cox.com/discussions/internet/ont-red-alarm-light-on-and-no-internet/159362/replies/159440"
+        },
+        {
+          "title": "Red PON light (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Red-PON-light/m-p/4901993"
+        },
+        {
+          "title": "Red light on ONT box (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Red-Light-on-ONT-box/m-p/4615174"
+        },
+        {
+          "title": "Openreach LOS light is red (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Openreach-LOS-light-is-red/td-p/4625944"
+        },
+        {
+          "title": "Red light on LOS, tests say all fine (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Red-light-on-LOS-Tests-say-all-fine-Help-please/td-p/4686885"
+        }
+      ]
+    },
+    {
+      "id": "two-internet-connections",
+      "cat": "net",
+      "icon": "🔀",
+      "title": "Two internet connections: not faster, or the backup won't kick in",
+      "summary": "You have two internet lines, or a main line and a phone hotspot, and want them to work together, but downloads aren't faster or the backup doesn't take over.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "30–60 min",
+      "aliases": [
+        "dual wan",
+        "multi wan",
+        "combine internet connections",
+        "merge two internet connections",
+        "load balancing",
+        "failover",
+        "backup internet",
+        "two modems",
+        "two isps",
+        "hotspot backup",
+        "bonding",
+        "second internet line"
+      ],
+      "safety": [
+        "A phone or 4G/5G backup can use a lot of data. Check your plan's data limit and extra charges before you turn it on.",
+        "The internet will drop while you change these settings. Pick a time when nobody needs it for work, school, medical gear or an alarm system."
+      ],
+      "checks": [
+        "Decide what you want: a backup for when the main line fails, or both lines used at once. Backup is the simpler choice.",
+        "Test each line alone. Connect to just one, open a few websites, then do the same with the other. Fix a bad line first.",
+        "Look up your router's model number plus “dual WAN” or “multi-WAN”. WAN means the internet side of the router. Not every router can do this."
+      ],
+      "steps": [
+        [
+          "Know what two lines can do",
+          "A router can share your devices and apps across two lines, but one ordinary download still uses one line. ASUS gives this example: a 100 and a 400 Mbps line top out at about 400, not 500."
+        ],
+        [
+          "Try the simple backup first",
+          "If you rarely lose internet, a phone hotspot may be enough. Some mesh systems can switch to a saved hotspot by themselves. On eero this is called Hotspot Backup, and it usually needs a paid plan."
+        ],
+        [
+          "Update the router",
+          "Open the router's app or settings page and install any update. Older software may not have the two-line option. On TP-Link, the router must also be in Wireless Router mode, not Access Point mode."
+        ],
+        [
+          "Connect the second line",
+          "Keep the main modem in the router's normal internet port. Connect the second modem to the port your manual names, often a LAN port you switch over in settings. Some routers also take a phone or 4G/5G stick by USB."
+        ],
+        [
+          "Turn on the two-line setting",
+          "On ASUS, look for WAN, then Dual WAN. On TP-Link, look for Advanced, Network, Internet, then Multi-WAN. Menus vary by model. Choose the main line as primary and the other as secondary."
+        ],
+        [
+          "Choose Failover for most homes",
+          "Failover keeps the second line waiting until the main one fails. If there's an “allow failback” box, tick it so the router returns to the main line by itself."
+        ],
+        [
+          "Use Load Balance only if you need it",
+          "Load Balance uses both lines at once. Put the faster line first and give it the bigger share. Port forwarding and some other features may stop working properly on the second line."
+        ],
+        [
+          "Test it before you need it",
+          "Unplug the main modem's network cable from the router, wait a few minutes, and open a website. Plug it back in and check that the router returns to the main line."
+        ],
+        [
+          "Test a real outage too",
+          "Leave the network cable in, but disconnect the internet line from the modem if it simply unscrews or unclips. Don't unplug a fiber cable. If the backup doesn't start, look for a “network detection” setting that uses ping or DNS checks."
+        ]
+      ],
+      "tips": [
+        "People who tried this at home say the gain shows up when many things download at once, or in speed tests that open several connections. One big file usually isn't faster.",
+        "Truly joining two lines is called bonding. It needs the provider's support, or an app or service made for it. A bonding app can work with home internet plus a phone, but free plans may have a small data limit.",
+        "If a new modem gets no connection from the router, restart the modem after you move the cable. That fixed the second line for one person using cable and 5G home internet together.",
+        "If pages keep failing with Load Balance on but each line works alone, switch to Failover. One person had most pages fail that way and never found a fix.",
+        "With Load Balance, your outside internet address can keep changing. Look for a setting called “sticky connections”, or tie one device to one line.",
+        "One person's backup started when the cable was unplugged, but not when the main line was plugged in with no internet. Until yours passes both tests, be ready to unplug the main line by hand.",
+        "If the router switches back and forth on short blips, set it to wait for at least 3 failed checks."
+      ],
+      "pro": [
+        "Each line works alone, but not together, after an update and a restart. Contact the router maker's support.",
+        "One of the lines fails on its own. Call that provider.",
+        "You need both lines truly joined for work. Ask the provider, or a network installer, about a bonded service."
+      ],
+      "subs": [
+        "HomeNetworking"
+      ],
+      "q": "dual WAN router failover vs load balancing home setup",
+      "added": "2026-12-27",
+      "sources": [
+        {
+          "title": "Dual WAN introduction and setup: Failover and Load Balance (ASUS)",
+          "url": "https://www.asus.com/support/faq/1011719/"
+        },
+        {
+          "title": "Understanding Dual WAN Load Balancing (ASUS)",
+          "url": "https://www.asus.com/uk/support/FAQ/1050116"
+        },
+        {
+          "title": "How to Set Up Dual WAN Failover for Automatic Network Backup (ASUS)",
+          "url": "https://www.asus.com/support/faq/1057707/"
+        },
+        {
+          "title": "How to Set Up Multi-WAN Backup on TP-Link Wi-Fi Router (TP-Link)",
+          "url": "https://www.omadanetworks.com/uk/support/faq/5249/"
+        },
+        {
+          "title": "What is eero Hotspot Backup? (eero)",
+          "url": "https://eero.com/support/articles/what-is-eero-hotspot-backup"
+        },
+        {
+          "title": "Channel bonding explained (Speedify)",
+          "url": "https://speedify.com/blog/combining-internet-connections/channel-bonding-speedify/"
+        },
+        {
+          "title": "Have multiple internet connections? Combine them (AnandTech forum)",
+          "url": "https://forums.anandtech.com/threads/have-multiple-internet-connections-combine-them.2498532"
+        },
+        {
+          "title": "Help with dual WAN load balancing (AnandTech forum)",
+          "url": "https://forums.anandtech.com/threads/help-with-dual-wan-load-balancing-rt-n66u.2451702"
+        },
+        {
+          "title": "Load balancing two internet connections (TP-Link forum)",
+          "url": "https://community.tp-link.com/en/home/forum/topic/579292"
+        },
+        {
+          "title": "Failover fails when the main line is plugged in but has no internet (TP-Link forum)",
+          "url": "https://community.tp-link.com/en/home/forum/topic/795634"
+        },
+        {
+          "title": "Load balance keeps switching IP addresses (Netgate forum)",
+          "url": "https://forum.netgate.com/post/93680"
+        }
+      ]
+    },
+    {
+      "id": "internet-drops-same-time",
+      "cat": "net",
+      "icon": "🌙",
+      "title": "Internet drops at the same time every night",
+      "summary": "Your internet cuts out or crawls at about the same time each night, then comes back by itself or after a restart.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "20 min, plus notes",
+      "aliases": [
+        "internet drops every night",
+        "wifi goes out at night",
+        "internet cuts out same time every day",
+        "internet slow at night",
+        "internet drops at 3am",
+        "wifi turns off at bedtime",
+        "router restarts every night",
+        "evening internet slow",
+        "nightly disconnect",
+        "internet goes out every evening"
+      ],
+      "safety": [
+        "Leave the wires, cable box and equipment outside your home alone. Those are for the provider.",
+        "Don't switch off medical gear, alarms, the fridge or heating in cold weather while you look for the cause."
+      ],
+      "checks": [
+        "Is it a full drop, or just slow? Slow from about 7 to 11 PM is often a busy network. A drop at an exact minute points more to a schedule, a restart, or something switching on.",
+        "Does it hit everything, or just one phone or computer? If it's one device, look for a bedtime pause, sleep setting or scheduled job on that device.",
+        "Check your provider's app for planned maintenance. It's usually done overnight."
+      ],
+      "steps": [
+        [
+          "Write down three nights",
+          "Note the start time, how long it lasts, and what the lights on the modem and router look like. An exact pattern is your best clue, and the provider will ask for it."
+        ],
+        [
+          "See which box is dropping",
+          "During a drop, look at both boxes. If the Wi-Fi name disappears, suspect the router. If Wi-Fi stays connected but nothing loads, suspect the modem or the line."
+        ],
+        [
+          "Look for a Wi-Fi off timer",
+          "Open the router's app or settings page. On many TP-Link routers it's Advanced, Wireless, Wireless Settings, then Wireless Schedule. Turn it off if you don't want it."
+        ],
+        [
+          "Look for a bedtime pause",
+          "Family settings can pause devices at a set time. In Google Home, tap Home, Wi-Fi, then Family Wi-Fi. In the Xfinity app, open the person's page and tap the gear to find the schedule pause."
+        ],
+        [
+          "Look for a planned restart",
+          "Some routers can restart themselves on a timer. On ASUS it's Administration, System, Enable scheduler reboot. A restart takes about 1 to 3 minutes, so move it to an hour when everyone's asleep. Check that the router's clock is right too."
+        ],
+        [
+          "Test with a cable",
+          "At the bad time, plug a computer into the router with a network cable and run a speed test. Then test a phone on Wi-Fi. If only the phone is slow, the Wi-Fi is the problem. If both are slow at night but fine at midday, call the provider."
+        ],
+        [
+          "Ease the evening rush",
+          "Move big downloads, game updates and cloud backups to late at night. Use a cable for the TV or game console if you can, and put phones and laptops on 5 GHz Wi-Fi."
+        ],
+        [
+          "Look for something switching on",
+          "Think about what starts at that time: an old TV, heating, a pump, holiday lights, a timer. Leave one suspect off for a night, and plug the router in away from it. Ask neighbors if theirs drops too."
+        ],
+        [
+          "Tighten the cables and call",
+          "Make sure the internet cable is finger-tight or fully clicked in at both ends. Then give the provider your list of times and ask for a line check, during the bad hour if possible."
+        ]
+      ],
+      "tips": [
+        "Replacing the router often doesn't fix this. In several threads people swapped routers or modems and the drops carried on, so do the notes and the cable test before you buy anything.",
+        "One person had drops at two homes. Both were traced to the provider's wiring, and at one a second technician found a worn cable on the roof. If the first visit finds nothing, ask for another.",
+        "A whole village in Wales lost broadband around 7 AM each day. Engineers traced it to one old TV being switched on, and it stopped when the TV was retired.",
+        "If a fix seems to work, wait a week before you celebrate. One person moved the router to a different outlet and it looked solved, but the drops came back at a new time a few days later.",
+        "If your modem has an event log, look for “T3” or “T4” timeout errors at the time of the drop. Xfinity says these can mean a signal problem. Take a photo for the provider.",
+        "You usually can't change when a provider does maintenance. If a short overnight drop is a real problem, ask what they can do, or use a phone hotspot for that time."
+      ],
+      "pro": [
+        "The modem's internet light goes off or blinks at each drop. Call the provider for a line check.",
+        "Neighbors with the same provider lose service at the same time. Each home should report it.",
+        "You see damaged, loose or hanging cable outside. Stay away from it and call the provider.",
+        "It's slow every evening even with a cable. Only the provider can fix a crowded network, so ask about their plans or another type of connection."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "techsupport"
+      ],
+      "q": "internet drops same time every night how to find the cause",
+      "added": "2026-12-28",
+      "sources": [
+        {
+          "title": "How to set up a wireless schedule on a TP-Link router (TP-Link)",
+          "url": "https://www.tp-link.com/support/faq/2596/"
+        },
+        {
+          "title": "How to set up an ASUS router to restart at specific times (ASUS)",
+          "url": "https://asus.com/support/FAQ/1049258"
+        },
+        {
+          "title": "Pause the internet on demand or on a schedule (Google Nest Help)",
+          "url": "https://support.google.com/googlenest/answer/7535858?hl=en"
+        },
+        {
+          "title": "Manage people and pauses in the Xfinity app (Xfinity)",
+          "url": "https://www.xfinity.com/support/articles/xfinity-xfi-manage-profiles"
+        },
+        {
+          "title": "Why your internet slows down at night (EPB)",
+          "url": "https://epb.com/get-connected/tech-support/why-your-internet-slows-down-at-night/"
+        },
+        {
+          "title": "What is repetitive electrical impulse noise? (KCOM)",
+          "url": "https://www.kcom.com/home/help/broadband/what-is-repetitive-electrical-impulse-noise-rein/"
+        },
+        {
+          "title": "Old TV responsible for broadband woes (Ofcom)",
+          "url": "https://www.ofcom.org.uk/spectrum/interference/old-tv-responsible-for-broadband-woes"
+        },
+        {
+          "title": "Disconnects every night (BT Community)",
+          "url": "https://community.bt.com/t5/BT-Fibre-broadband/Re-Disconnects-every-night-Frustrating/m-p/2271002"
+        },
+        {
+          "title": "Internet drops every day at the same time, 3 PM (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/your-home-network/internet-drops-everyday-at-same-time-3pm-us-est/6810bbd3da1104172e5fa2ae"
+        },
+        {
+          "title": "Internet drops every day at 1:06 AM (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/customer-service/internet-drops-every-day-at-106-am/68204df0b784f9040cd7d693"
+        },
+        {
+          "title": "Router disconnects every night (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/en-home-nighthawk-pro-gaming-routers/xr500-dc-every-night/2325007/replies/2326916"
+        },
+        {
+          "title": "Disconnects at the same exact time each day (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/home-wifi-routers-nighthawk/disconnects-at-the-same-exact-time-each-day/2139578"
+        },
+        {
+          "title": "Internet goes out every day at 7:34 PM (Cox forum)",
+          "url": "https://forums.cox.com/discussions/internet/internet-goes-out-every-day-at-734-pm-this-is-absolutely-a-cox-router-problem-wh/141586/replies/141589"
+        }
+      ]
+    },
+    {
+      "id": "computer-keeps-freezing",
+      "cat": "net",
+      "icon": "🧊",
+      "title": "Computer keeps freezing or locking up",
+      "summary": "The screen stops, the mouse won't move, and you have to hold the power button to get going again. It may happen at random, in one app, or since an update.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "20–60 min",
+      "aliases": [
+        "computer freezes",
+        "pc freezing randomly",
+        "laptop freezes",
+        "computer locks up",
+        "screen frozen",
+        "mouse won't move",
+        "windows hangs",
+        "computer not responding",
+        "mac frozen",
+        "ubuntu freezes",
+        "graphics driver freeze",
+        "freezes after update"
+      ],
+      "safety": [
+        "Burning smell, a case too hot to touch, or a laptop that bulges or won't sit flat? Turn it off, unplug the charger and stop using it. Don't open it or press on the battery. Contact the maker or a repair shop.",
+        "Before you clean vents or touch anything inside a desktop, shut it down and unplug it from the outlet. Never open the power supply (the metal box the power cord plugs into).",
+        "Copy your important files to another drive or the cloud as soon as it runs long enough. Freezing can be an early sign of a failing drive."
+      ],
+      "checks": [
+        "Does only one app freeze? Close and update that app first. The computer itself may be fine.",
+        "Did it start after an update, a new app, or a new gadget? Undo that change first.",
+        "Is it very hot, or is the fan always loud? Heat can make a computer lock up.",
+        "Write down what you were doing each time it froze. A pattern points to the cause."
+      ],
+      "steps": [
+        [
+          "Get it going again",
+          "Wait a few minutes in case it recovers. On Windows, press Windows + Ctrl + Shift + B, which resets the graphics. On a Mac, choose Apple menu, Force Quit and close the stuck app. If nothing responds, hold the power button about 10 seconds until it turns off. You'll lose unsaved work."
+        ],
+        [
+          "Unplug the extras",
+          "Shut down and disconnect everything except the screen, keyboard and mouse: printers, USB drives, card readers, docks. If the freezing stops, plug things back in one at a time until you find the one that causes it."
+        ],
+        [
+          "Cool it down",
+          "Shut down, unplug, and clear dust from the vents with short bursts of canned air, held upright and 6 to 8 inches away. Use a laptop on a hard surface, not a bed or blanket."
+        ],
+        [
+          "Install updates",
+          "Run Windows Update (or Software Update on a Mac). Then get the newest graphics driver, the software that runs the screen, from your computer maker's support page. Restart and test after each one."
+        ],
+        [
+          "If an update started it, go back",
+          "On Windows, open Device Manager, Display adapters, right-click your graphics, then Properties, Driver, Roll Back Driver. If that button is gray, use System Restore to return to a date before the trouble."
+        ],
+        [
+          "Scan for viruses, and keep one antivirus",
+          "Run a full scan. If two antivirus programs are installed, uninstall one, because they can fight each other and lock up the computer."
+        ],
+        [
+          "Try Safe Mode",
+          "Safe Mode starts Windows with only the basics. In the Windows recovery settings, choose Advanced startup, then Troubleshoot, Advanced options, Startup Settings, Restart. If it doesn't freeze there, an app or driver is the likely cause, so remove what you added recently."
+        ],
+        [
+          "Test the memory and the drive",
+          "On Windows, press Windows + R, type mdsched.exe, press Enter, and let it restart to test the memory. Then run your maker's own hardware test, such as Dell SupportAssist or HP PC Hardware Diagnostics. Write down any error code."
+        ]
+      ],
+      "tips": [
+        "Change one thing at a time and use the computer for a day or more before deciding. Several people thought they had fixed it, and the freezing came back days later.",
+        "On a desktop, one owner stopped the freezing by taking the memory sticks out and pressing them firmly back in, with the power unplugged. It came back about a week later, which pointed to memory that needed replacing.",
+        "On Ubuntu or other Linux with an NVIDIA card, some people stopped the freezes by setting PowerMizer to Prefer Maximum Performance in NVIDIA's settings app. Others went back to the free driver that comes with Linux.",
+        "A clean test doesn't rule out bad hardware. One person's freezing stopped only after the motherboard was replaced.",
+        "Reinstalling Windows didn't help several people whose freezing continued. Try the simple checks first, and back up before you reinstall."
+      ],
+      "pro": [
+        "It still freezes in Safe Mode or after Windows is reinstalled. That points to a hardware part.",
+        "A memory or drive test reports an error, or the computer keeps checking the disk when it starts. Back up right away.",
+        "The fan doesn't spin, or it shuts itself off from heat.",
+        "It's under warranty. Contact the maker before opening it.",
+        "The next step is swapping parts such as the motherboard or power supply. Ask for a price first, because an older computer may not be worth it."
+      ],
+      "subs": [
+        "techsupport",
+        "WindowsHelp",
+        "linux4noobs"
+      ],
+      "q": "computer keeps freezing randomly fix",
+      "added": "2026-12-29",
+      "sources": [
+        {
+          "title": "System locks up, freezes, or an error occurs (Dell)",
+          "url": "https://www.dell.com/support/kbdoc/en-sk/000132224/system-locks-up-freezes-or-an-error-occurs"
+        },
+        {
+          "title": "How to stop computer and laptop overheating and shut down issues (Dell)",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000130867"
+        },
+        {
+          "title": "Computer locks up or freezes (HP)",
+          "url": "https://support.hp.com/au-en/document/c03408309"
+        },
+        {
+          "title": "Windows PC is unresponsive or freezes (Microsoft)",
+          "url": "https://support.microsoft.com/kb/2681286"
+        },
+        {
+          "title": "Troubleshooting blank screens in Windows (Microsoft)",
+          "url": "https://support.microsoft.com/en-us/help/14106"
+        },
+        {
+          "title": "If an app freezes or quits unexpectedly on Mac (Apple)",
+          "url": "https://support.apple.com/guide/mac-help/mchlp2579"
+        },
+        {
+          "title": "Inspiron 5680 random freezing/lockup (Dell Community)",
+          "url": "https://www.dell.com/community/en/conversations/inspiron-desktops/inspiron-5680-random-freezinglockup/647fa0c1f4ccf8a8de5d2d2d"
+        },
+        {
+          "title": "Desktop keeps randomly freezing (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/questions/3988927/desktop-keep-randomly-freezing"
+        },
+        {
+          "title": "Computer intermittently locks up and requires manual restart (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/computer-intermittently-locks-up-and-requires-manual-restart.2937024/page-2"
+        },
+        {
+          "title": "Windows freezing after CPU/RAM/motherboard upgrade (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/windows-freezing-after-cpu-ram-mobo-upgrade.3875501"
+        },
+        {
+          "title": "Ubuntu 18.04 completely freezes after a few minutes (NVIDIA forum)",
+          "url": "https://forums.developer.nvidia.com/t/ubuntu-18-04-completely-freezes-after-a-few-minutes-of-being-booted/81906"
+        }
+      ]
+    },
+    {
+      "id": "console-strict-nat",
+      "cat": "net",
+      "icon": "🎮",
+      "title": "Game console says NAT type strict or double NAT",
+      "summary": "Your Xbox, PlayStation or Switch is online, but you can't join friends, hear party chat or stay in matches, and the network test shows a strict NAT type or a double NAT warning.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "20–40 min",
+      "aliases": [
+        "nat type strict",
+        "double nat",
+        "nat type 3",
+        "nat type d",
+        "nat type moderate",
+        "upnp not successful",
+        "can't join friends party",
+        "xbox nat",
+        "ps5 nat type failed",
+        "switch nat type",
+        "open nat",
+        "can't hear party chat"
+      ],
+      "safety": [
+        "Don't plug the console straight into the modem, and don't use the router's “DMZ” setting. Both skip the router's protection.",
+        "UPnP lets devices open doors in your router by themselves. It's handy for games, but bad software on your network can use it too. Turn it off again if it doesn't help, and keep the router updated.",
+        "Changing router settings can cut the internet for everyone for a few minutes. Take a photo of each page before you change it."
+      ],
+      "checks": [
+        "Do you need to fix it? NAT is how your router shares one internet address among all your devices. Open, Type 1, Type 2, A and B are generally fine for online play. Moderate usually works too. Strict, Type 3 and D cause the most trouble.",
+        "Find your result. Xbox: Settings, General, Network settings. PS5: Settings, Network, Connection Status, Test Internet Connection. Switch: System Settings, Internet, Test Connection.",
+        "Can't connect to just one friend? Their NAT type may be the problem, not yours.",
+        "Count your boxes. If your provider's box has Wi-Fi and you added your own router or mesh, you probably have double NAT: two routers in a row."
+      ],
+      "steps": [
+        [
+          "Restart everything",
+          "Turn off the console fully, not just to sleep. Unplug the modem and router, then plug in the modem first and the router once the modem is ready. Start the console last and run the test again."
+        ],
+        [
+          "Use only one router",
+          "If you have two, the simplest fix is to switch your own router or mesh to “access point” mode in its app. It keeps giving you Wi-Fi, and the provider's box does the routing. Some extras, like family controls, may stop working."
+        ],
+        [
+          "Or use bridge mode instead",
+          "If you want your own router in charge, set the provider's box to “bridge mode” so it acts only as a modem. Its Wi-Fi may turn off, and some boxes don't allow it, so ask the provider first. Do this step or the one before, never both."
+        ],
+        [
+          "Turn on UPnP in the router",
+          "UPnP lets the console ask the router for the connections a game needs. Look in the router's app under Advanced or NAT settings. On eero it's Settings, Advanced networking, UPnP. If it was already on, turn it off, save, and turn it on again."
+        ],
+        [
+          "Restart the console and test again",
+          "Consoles can hold on to the old result. On Xbox, hold the power button until it shuts off, then turn it back on. Then run the NAT test."
+        ],
+        [
+          "On a Switch, try IPv6 off",
+          "Nintendo suggests this one. Go to System Settings, Internet, Internet Settings, pick your network, Change Settings, and turn IPv6 Connection off. If nothing improves, turn it back on."
+        ],
+        [
+          "Update the router",
+          "Install any update in the router's app, then test again. Router updates sometimes break or fix this."
+        ],
+        [
+          "Last resort: open the ports by hand",
+          "First, in the router, reserve an address for the console so it doesn't change. Then find Port forwarding and point the game ports to that address. For Xbox, that's UDP 88, 500, 3544 and 4500, plus 3074 for both UDP and TCP. For other consoles, use the maker's list."
+        ],
+        [
+          "Check if it's your provider",
+          "Compare the internet (WAN) address on your main router's status page with what a “what is my IP” website shows. If they differ, your provider is probably sharing one address among many homes. No setting in your home can fix that, so call them."
+        ]
+      ],
+      "tips": [
+        "One parent's console showed double NAT with a provider hub plus a mesh system. Switching the mesh to access point mode took about five minutes, and the warning went away.",
+        "One person with only a modem and one router still got strict NAT. The provider was sharing addresses between homes. Once the provider changed that, opening the Xbox ports gave an open NAT.",
+        "On T-Mobile home internet, people report moderate or strict NAT that no home setting cures. One said games still worked fine on moderate, so try playing before you spend money.",
+        "Check that UPnP is really on. A helper on the Sky forum says it's off by default on Sky's newer hub.",
+        "If the result keeps switching between open and double NAT, turn the console off fully and unplug it for a moment. That brought back open NAT on Wi-Fi for one Xbox owner, though their wired connection wasn't confirmed fixed.",
+        "An open NAT won't make the internet faster or cure lag. For lag, use a network cable or move the console closer to the router."
+      ],
+      "pro": [
+        "The two addresses don't match and you have only one router. Ask your provider for a public IP address, and what it costs.",
+        "The provider's box has no bridge mode and your own router has no access point mode. Ask the provider what they support.",
+        "You have 4G or 5G home internet and strict NAT won't budge. Ask the provider if any plan gives you a public address.",
+        "The NAT test fails completely or the console has no internet at all. That's a different problem, so ask the provider to check the line."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "xboxone",
+        "PS5"
+      ],
+      "q": "fix double NAT strict NAT type game console access point mode UPnP",
+      "added": "2026-12-30",
+      "sources": [
+        {
+          "title": "NAT related troubleshooting on Nintendo Switch 2 and Switch (Nintendo)",
+          "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22455/"
+        },
+        {
+          "title": "How do I fix Xbox NAT issues with eero? (eero)",
+          "url": "https://eero.com/support/articles/how-do-i-fix-xbox-nat-issues-with-eero"
+        },
+        {
+          "title": "Fix Double NAT when two routers run at the same time (Google Nest Help)",
+          "url": "https://support.google.com/googlenest/answer/6277579?hl=en"
+        },
+        {
+          "title": "How to fix issues with Double NAT (NETGEAR)",
+          "url": "https://kb.netgear.com/30187/How-to-fix-issues-with-Double-NAT"
+        },
+        {
+          "title": "Universal Plug and Play guidance (Canadian Centre for Cyber Security)",
+          "url": "https://cyber.gc.ca/en/guidance/universal-plug-play-itsap00008"
+        },
+        {
+          "title": "What does NAT type mean for online gaming? (Engadget)",
+          "url": "https://engadget.com/2309599/what-nat-type-means-online-gaming/"
+        },
+        {
+          "title": "How to get Open NAT on Xbox with port forwarding (Windows Central)",
+          "url": "https://www.windowscentral.com/xbox-one-port-forwarding"
+        },
+        {
+          "title": "Remove double NAT for Xbox with Smart Hub 2 and Deco (BT Community)",
+          "url": "https://community.bt.com/t5/Home-setup-Wi-Fi-network/help-remove-double-nats-for-x-box-with-smart-hub-2-and-deco-P9/td-p/2276949"
+        },
+        {
+          "title": "CM500 cable modem creating double NAT (NETGEAR Community)",
+          "url": "https://community.netgear.com/t5/Cable-Modems-Routers/CM500-Cable-Modem-Creating-Double-NAT/td-p/1953060"
+        },
+        {
+          "title": "Double NAT on wired, open NAT on Wi-Fi (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/en-home-orbi-ax/double-nat-on-wired-open-nat-on-wifi/2057978"
+        },
+        {
+          "title": "Double NAT on console, home internet (T-Mobile Community)",
+          "url": "https://www.t-mobile.com/community/discussions/troubleshooting/double-nat-on-console-home-internet/121698"
+        },
+        {
+          "title": "Xbox locked to Moderate and Strict NAT type (Sky Community)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Xbox-locked-to-Moderate-and-Strict-NAT-type/m-p/5148181"
+        },
+        {
+          "title": "Double NAT with an ASUS router and AT&T gateway (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/double-nat.3635437/"
+        }
+      ]
+    },
+    {
+      "id": "cast-airplay-not-found",
+      "cat": "net",
+      "icon": "📺",
+      "title": "Phone can't find the Chromecast, TV or AirPlay speaker",
+      "summary": "You tap the Cast or AirPlay button and your TV or speaker isn't in the list, or the button is missing, even though both seem to be on Wi-Fi.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "10–30 min",
+      "aliases": [
+        "chromecast not showing up",
+        "no cast devices found",
+        "no devices found",
+        "cast button missing",
+        "cast icon missing",
+        "airplay not showing up",
+        "airplay not working",
+        "screen mirroring not working",
+        "can't cast to tv",
+        "google tv streamer not found",
+        "homepod not showing",
+        "airplay speaker missing"
+      ],
+      "safety": [
+        "Some steps turn off a VPN or loosen a firewall for a quick test. Turn it back on when the test is over.",
+        "A factory reset wipes the Chromecast or TV's setup, so you'll need your Wi-Fi password and account sign-in. Save it for last."
+      ],
+      "checks": [
+        "Is the TV or speaker on, and is the phone on Wi-Fi, not mobile data?",
+        "Are both on the same Wi-Fi name? A guest network usually can't see the main one, so move both to the main one.",
+        "Try a second app and a second phone. If only one app fails, the app is the problem. If only one phone fails, it's that phone. If nothing finds it, look at the TV, speaker or router.",
+        "Only Netflix is failing? Netflix now casts only to certain devices, such as Chromecast 3rd generation or older, and not on every plan. With a newer one, open Netflix with the TV's remote instead."
+      ],
+      "steps": [
+        [
+          "Restart both ends",
+          "Close the app fully and restart the phone. Unplug the Chromecast, TV or speaker for one minute, plug it back in, and give it a couple of minutes to start."
+        ],
+        [
+          "Turn off any VPN",
+          "A VPN sends your phone or computer's traffic somewhere else, so it can't see things in your own home. Turn it off and look at the list again."
+        ],
+        [
+          "Let the app see your home network",
+          "On an iPhone or iPad, open Settings, tap the app (such as Google Home or Netflix), and turn on Local Network. On a Mac with macOS 15 or later, look under Privacy & Security, Local Network, and turn on Chrome."
+        ],
+        [
+          "For AirPlay, check that it's allowed",
+          "On an Apple TV, go to Settings, General, AirPlay and turn it on. Choose who may use it, such as people on the same network. For other speakers and TVs, check the Home app: Home Settings, Speakers & TV."
+        ],
+        [
+          "Update everything",
+          "Install updates for the phone, the app, and the TV or speaker. On Android, also update Google Home and Google Play Services in the Play Store."
+        ],
+        [
+          "Casting from a computer? Check two things",
+          "Update Chrome. On Windows 10, set your home Wi-Fi to Private, not Public. Then make sure your firewall or antivirus isn't blocking Chrome."
+        ],
+        [
+          "Restart the router",
+          "Unplug it for one minute and plug it back in. Wait until the Wi-Fi is back, then restart the Chromecast, TV or speaker once more. Install any router update its app offers."
+        ],
+        [
+          "Turn off “AP isolation” in the router",
+          "This setting stops Wi-Fi devices from seeing each other. It may be called client isolation. Look in the router's app or settings page under Wi-Fi or Advanced, and turn it off for your main network. Leave it on for guests."
+        ],
+        [
+          "Last resort: factory reset",
+          "If no phone can find it, reset the Chromecast, TV or speaker using the maker's steps and set it up again on your main Wi-Fi."
+        ]
+      ],
+      "tips": [
+        "Did it start with a new router? One person whose casting kept failing got it working by giving the 2.4 GHz and 5 GHz Wi-Fi different names and putting the smart devices on 2.4 GHz. Another person on the same router tried that and it didn't help.",
+        "If it works after a restart and then disappears within a day or so, suspect the router more than the TV or speaker. Several people went through resets with no lasting luck.",
+        "One Sonos owner's speaker vanished from AirPlay, and factory resets did nothing. Turning off a router setting called “IGMP snooping” brought it back. That's an advanced setting, so note how it was before you change it.",
+        "One Sonos owner's newer speakers didn't show up for AirPlay on their Mac until they turned IPv6 back on for the Mac. If you once switched IPv6 off, try turning it on again.",
+        "One mesh owner couldn't cast and suspected the Chromecast had joined a different mesh point than the phone. Test with the phone near the TV. If it only works there, ask the mesh maker's support about casting between points."
+      ],
+      "pro": [
+        "Your provider's router has no isolation setting, or it's locked. Ask the provider to turn it off, or to swap the box.",
+        "No phone or app can find it after a reset, but other devices are fine. Contact the maker, since the device may be faulty.",
+        "You're in a dorm, hotel or shared building. Those networks often block devices from seeing each other on purpose, so ask whoever runs it."
+      ],
+      "subs": [
+        "Chromecast",
+        "appletv",
+        "HomeNetworking"
+      ],
+      "q": "chromecast or airplay device not showing up same wifi fix",
+      "added": "2026-12-31",
+      "sources": [
+        {
+          "title": "No Cast destination found (Google)",
+          "url": "https://support.google.com/chromecast/answer/3249268?hl=en"
+        },
+        {
+          "title": "Can't find Chromecast or Google TV Streamer in the Google Home app (Google)",
+          "url": "https://support.google.com/chromecast/answer/9206302?hl=en"
+        },
+        {
+          "title": "If you don't see your Chromecast listed after setup (Google)",
+          "url": "https://support.google.com/chromecast/answer/3228316?hl=en"
+        },
+        {
+          "title": "Discovery troubleshooting (Google Cast)",
+          "url": "https://developers.google.com/cast/docs/discovery"
+        },
+        {
+          "title": "If screen mirroring or streaming isn't working on your AirPlay-compatible device (Apple)",
+          "url": "https://support.apple.com/en-me/102587"
+        },
+        {
+          "title": "Cast device or cast icon isn't showing in the Netflix app (Netflix)",
+          "url": "https://help.netflix.com/en/node/58351"
+        },
+        {
+          "title": "Nest Mini and Chromecast not working after getting new router (Three community)",
+          "url": "https://community.three.co.uk/t5/Broadband/Google-Nest-Mini-and-Chromecast-not-working-after-getting-new-router/m-p/62098"
+        },
+        {
+          "title": "Roam SL missing from AirPlay (Sonos community)",
+          "url": "https://en.community.sonos.com/portable-speakers-229130/roam-sl-missing-from-airplay-6933389"
+        },
+        {
+          "title": "AirPlay not connecting to Arc Ultra or Era 300s (Sonos community)",
+          "url": "https://en.community.sonos.com/controllers-and-music-services-229131/airplay-not-connecting-to-arc-ultra-or-era-300s-6931698"
+        },
+        {
+          "title": "Chromecast devices not appearing in Roon (Roon community)",
+          "url": "https://community.roonlabs.com/t/chromecast-devices-not-appearing-in-roon-despite-network-connection-ref-noclse/313291"
+        },
+        {
+          "title": "Chromecast and mesh routing issues (NETGEAR community)",
+          "url": "https://community.netgear.com/discussions/en-home-nighthawk-mesh-system/chromecast-and-mesh-routing-issues/1946485/replies/2097759"
+        },
+        {
+          "title": "Chrome on PC can't find Chromecast (Super User, found by Fixer)",
+          "url": "https://superuser.com/a/1512791"
         }
       ]
     }

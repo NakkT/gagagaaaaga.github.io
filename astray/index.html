@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astray bike tracker</title>
+<meta name="claude:search" content="Product website for Astray, a planned hidden GPS tracker that bolts under a bike's bottle holder. Visitors pick their bike's color and Astray's color and see both change on a rendered bike. Yellow and white page with road-sign lettering. A short looping animation shows the parts inside. Also a landing page or color configurator.">
+<meta name="description" content="Astray is a planned GPS tracker that hides under your bike's bottle holder, in a color that matches your frame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Astray</a>
+  <nav aria-label="Main">
+    <a href="#film">Film</a>
+    <a href="#how">How it works</a>
+    <a href="#fit">Fit</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="pitch">
+    <h1>Don't be Astray, go the right way.</h1>
+    <p class="lead">A GPS tracker that hides under your bike's bottle holder, in a color that matches your frame.</p>
+    <p class="cost"><strong class="price">$159</strong> <span>once, with no subscription</span></p>
+    <p class="status">Not on sale yet. This is the planned price, and the first Astray is still to be built.</p>
+    <fieldset id="bike"><legend>Your bike: <b></b></legend><div class="dots"></div></fieldset>
+    <fieldset id="astray"><legend>Your Astray: <b></b></legend><div class="dots"></div></fieldset>
+  </div>
+  <div class="stage">
+    <div class="scene" role="img" aria-label="A bike with Astray fitted between the frame and the bottle holder">
+      <img id="bikePic" src="img/bike-blue.webp" alt="" width="1500" height="1500">
+      <img id="astrayPic" src="img/on-red.webp" alt="" width="1500" height="1500">
+    </div>
+    <div class="note"><p id="verdict" aria-live="polite">Red Astray on a blue bike. Match them to hide it.</p><button type="button" id="match">Match my bike</button></div>
+  </div>
+</section>
+
+<section class="film" id="film" aria-label="Film">
+  <div>
+  <video id="filmVideo" muted loop playsinline preload="none" poster="video/astray-wide.webp" aria-label="Animation: Astray comes apart to show its battery, GPS, Bluetooth and 4G boards, slides under a bike's bottle holder, then changes through ten colors"></video>
+  <button type="button" id="filmButton">Play</button>
+  </div>
+</section>
+
+<section class="strip" id="strip">
+  <div class="wrap">
+    <h2>A slim strip, about as thick as a finger</h2>
+    <img id="stripPic" src="img/strip-red.webp" alt="Astray on its own: a flat strip with rounded corners and two bolts through the middle" width="1600" height="900">
+    <dl>
+      <div><dt>217 mm</dt><dd>long (8.5 in)</dd></div>
+      <div><dt>44 mm</dt><dd>wide (1.7 in)</dd></div>
+      <div><dt>12 mm</dt><dd>thick (0.5 in)</dd></div>
+      <div><dt id="count">10</dt><dd>colors planned</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap two">
+    <div>
+      <h2>If your bike moves without you</h2>
+      <ol>
+        <li><h3>Astray notices</h3><p>It is designed to feel the bike move while it's parked and send an alert to your phone.</p></li>
+        <li><h3>It works out where it is</h3><p>GPS finds the spot, and the mobile network (4G) sends it to you, so your phone doesn't need to be nearby.</p></li>
+        <li><h3>You close in</h3><p>When you're near the bike, Bluetooth is meant to help you find it. If it was stolen, share the location with the police and let them get it back.</p></li>
+      </ol>
+    </div>
+    <figure>
+      <div class="phone">
+        <p class="app">Astray</p>
+        <div class="alert"><b>Your bike is moving</b><span>2:14 AM. Tap to see where it is.</span></div>
+        <div><b>Last parked</b><span>9:40 PM, outside the library</span></div>
+        <div><b>Battery is low</b><span>Charge Astray with a USB-C cable.</span></div>
+      </div>
+      <figcaption>Example screen. The app isn't made yet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="fit" id="fit">
+  <div class="wrap">
+    <h2>Two ways to put it on</h2>
+    <div class="two">
+      <div><h3>With bottle holder bolts</h3><p>Take off the bottle holder, lay Astray on the frame, and bolt the holder back on top. The bolts need a special star-shaped key (security Torx), which makes a quick grab harder.</p></div>
+      <div><h3>Without them</h3><p>A strap plate holds Astray to the tube. It fits more bikes, but a thief could undo the straps by hand, so use the bolts if your bike has them.</p></div>
+    </div>
+    <p class="check"><b>Check your bike first.</b> Astray needs about 22 cm (8.7 in) of clear, straight tube. Many kids' bikes and small folding bikes are probably too short.</p>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap">
+    <h2>Straight answers</h2>
+    <details open><summary>Can I buy one today?</summary><p>No. Astray is a computer design, and the first one still has to be built and tested. The pictures here are made from that design. It also needs radio approval before it can be sold.</p></details>
+    <details><summary>Is there really no subscription?</summary><p>That's the plan: <span class="price">$159</span> once and no yearly fee. How many years of tracking that covers will be stated here before anyone can order.</p></details>
+    <details><summary>How long does the battery last?</summary><p>It hasn't been measured yet. The design has a 2,000 mAh battery that charges by USB-C, and real figures will go here after testing.</p></details>
+    <details><summary>Is it waterproof?</summary><p>It's designed to be sealed against rain, with sealant around the lid and a plug over the charging socket. It hasn't been tested in water.</p></details>
+    <details><summary>Will it work in my country?</summary><p>The aim is for it to work in any country, but that depends on mobile coverage and on each country's radio approval. No country is confirmed yet.</p></details>
+    <details><summary>Could a thief find it?</summary><p>Yes, if they look closely, since some thieves check under bottle holders. A matching color is meant to make it easy to overlook. Still use a good lock.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><p class="logo">Astray</p><p>Don't be Astray, go the right way.</p><a href="#top">Pick your color</a></div>
+</footer>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
