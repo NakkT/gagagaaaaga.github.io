@@ -1,19 +1,5 @@
 # gagagaaaaga.github.io
 
-## Home Fix: https://gagagaaaaga.github.io/fix/
-
-Something broke at home? Search or pick the problem and get step-by-step fixes,
-what other people say worked, safety warnings and when to call a pro. Covers the
-home network (router, internet, DNS, Wi-Fi, mesh, printers, cameras, TVs), electrical,
-plumbing, heating and cooling, and appliances. Works offline once opened.
-
-- `fix/` the website (plain HTML/CSS/JS, guides live in `fix/data.js`)
-- `monitor/` optional home network monitor that checks the router and every device
-  and tells the site "all clear" or what's wrong. See `monitor/README.md`.
-- `agent/` the "AI agent training about errors and fixes": a daily scheduled AI study
-  session that researches one new problem and adds a guide to `fix/learned.json`
-  (instructions in `agent/AGENT.md`, safety and format checker in `agent/check_learned.py`).
-
 ## Astray: https://gagagaaaaga.github.io/astray/
 
 A product page for Astray, a planned GPS tracker that hides under a bike's bottle holder.
