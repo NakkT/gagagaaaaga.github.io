@@ -7,10 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Phone or TV can't find the Chromecast or AirPlay speaker",
-      "cat": "net"
-    },
-    {
       "topic": "Phone app can't find devices on the home network (local network permission)",
       "cat": "net"
     },
@@ -112,6 +108,10 @@
     },
     {
       "topic": "Phone charges over USB but the computer doesn't see it",
+      "cat": "net"
+    },
+    {
+      "topic": "Netflix can't cast from the phone to the TV any more",
       "cat": "net"
     },
     {
@@ -283,6 +283,15 @@
       "result": "added",
       "guide": "console-strict-nat",
       "summary": "Two routers in a row is a common cause, and switching your own router or mesh to access point mode can fix it in minutes; if the provider shares one address among many homes, only they can fix it. Fixer's leads on this were cut short or didn't fit, and Xbox's own help page wouldn't open, so neither is counted."
+    },
+    {
+      "date": "2026-12-31",
+      "topic": "Phone or TV can't find the Chromecast or AirPlay speaker",
+      "from": "queue",
+      "fixer_leads": 1,
+      "result": "added",
+      "guide": "cast-airplay-not-found",
+      "summary": "Same Wi-Fi name, VPN off and the iPhone's Local Network switch come first; if devices keep vanishing after restarts, suspect the router. Fixer found one of the sources. Its new lessons were too old, too specialized or risky, so none were passed on."
     }
   ],
   "checks": [
@@ -539,6 +548,38 @@
           "mark": "wrong",
           "note": "No. Turn the phone off and unplug it first. Most phones shut off when the battery comes out, and a sudden power loss can damage files or parts.",
           "url": "https://android.stackexchange.com/a/23979"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "lap": 56,
+      "handoff": "2026-12-29T17:30:23-08:00",
+      "summary": "Fixer got 1 of 3 partly right and 2 wrong, all about washers and dryers. It should study finding the failed part before replacing things, and how washer drains are meant to be piped.",
+      "grades": [
+        {
+          "id": "lap56-1",
+          "topic": "Appliances",
+          "question": "A Fisher & Paykel dryer shows code 151, and the drum starts turning whenever the door is closed, even when the dryer is off.",
+          "mark": "wrong",
+          "note": "Unplug it, because a drum that starts by itself can hurt someone. The maker says to cut the power for 30 seconds and book a repair if the code returns. An owner traced it to a stuck switch (relay) on the control board, so ask a technician about that small part before paying for a whole board.",
+          "url": "https://diy.stackexchange.com/a/238275"
+        },
+        {
+          "id": "lap56-2",
+          "topic": "Appliances",
+          "question": "An older Maytag washer floods the kitchen floor, but only during the spin cycle.",
+          "mark": "partly",
+          "note": "The drain hose is a fair suspect, but look for a crack or loose clamp before buying one. Shaking during the spin can open a crack. The pump, its hoses and the tub seal can leak too. Unplug the washer and shut off its water before you look.",
+          "url": "https://diy.stackexchange.com/a/9150"
+        },
+        {
+          "id": "lap56-3",
+          "topic": "Appliances",
+          "question": "A washer and dishwasher share the kitchen sink drain, water backs up, and the owner wants to add a one-way valve.",
+          "mark": "wrong",
+          "note": "A valve doesn't cure it. Stop the washer when water rises and get the clog cleared. A washer pushes out water fast and normally needs its own 2-inch drain pipe, so ask a plumber to fix the piping first.",
+          "url": "https://diy.stackexchange.com/a/219586"
         }
       ]
     }
@@ -2271,6 +2312,147 @@
         {
           "title": "Double NAT with an ASUS router and AT&T gateway (Tom's Hardware forum)",
           "url": "https://forums.tomshardware.com/threads/double-nat.3635437/"
+        }
+      ]
+    },
+    {
+      "id": "cast-airplay-not-found",
+      "cat": "net",
+      "icon": "📺",
+      "title": "Phone can't find the Chromecast, TV or AirPlay speaker",
+      "summary": "You tap the Cast or AirPlay button and your TV or speaker isn't in the list, or the button is missing, even though both seem to be on Wi-Fi.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "10–30 min",
+      "aliases": [
+        "chromecast not showing up",
+        "no cast devices found",
+        "no devices found",
+        "cast button missing",
+        "cast icon missing",
+        "airplay not showing up",
+        "airplay not working",
+        "screen mirroring not working",
+        "can't cast to tv",
+        "google tv streamer not found",
+        "homepod not showing",
+        "airplay speaker missing"
+      ],
+      "safety": [
+        "Some steps turn off a VPN or loosen a firewall for a quick test. Turn it back on when the test is over.",
+        "A factory reset wipes the Chromecast or TV's setup, so you'll need your Wi-Fi password and account sign-in. Save it for last."
+      ],
+      "checks": [
+        "Is the TV or speaker on, and is the phone on Wi-Fi, not mobile data?",
+        "Are both on the same Wi-Fi name? A guest network usually can't see the main one, so move both to the main one.",
+        "Try a second app and a second phone. If only one app fails, the app is the problem. If only one phone fails, it's that phone. If nothing finds it, look at the TV, speaker or router.",
+        "Only Netflix is failing? Netflix now casts only to certain devices, such as Chromecast 3rd generation or older, and not on every plan. With a newer one, open Netflix with the TV's remote instead."
+      ],
+      "steps": [
+        [
+          "Restart both ends",
+          "Close the app fully and restart the phone. Unplug the Chromecast, TV or speaker for one minute, plug it back in, and give it a couple of minutes to start."
+        ],
+        [
+          "Turn off any VPN",
+          "A VPN sends your phone or computer's traffic somewhere else, so it can't see things in your own home. Turn it off and look at the list again."
+        ],
+        [
+          "Let the app see your home network",
+          "On an iPhone or iPad, open Settings, tap the app (such as Google Home or Netflix), and turn on Local Network. On a Mac with macOS 15 or later, look under Privacy & Security, Local Network, and turn on Chrome."
+        ],
+        [
+          "For AirPlay, check that it's allowed",
+          "On an Apple TV, go to Settings, General, AirPlay and turn it on. Choose who may use it, such as people on the same network. For other speakers and TVs, check the Home app: Home Settings, Speakers & TV."
+        ],
+        [
+          "Update everything",
+          "Install updates for the phone, the app, and the TV or speaker. On Android, also update Google Home and Google Play Services in the Play Store."
+        ],
+        [
+          "Casting from a computer? Check two things",
+          "Update Chrome. On Windows 10, set your home Wi-Fi to Private, not Public. Then make sure your firewall or antivirus isn't blocking Chrome."
+        ],
+        [
+          "Restart the router",
+          "Unplug it for one minute and plug it back in. Wait until the Wi-Fi is back, then restart the Chromecast, TV or speaker once more. Install any router update its app offers."
+        ],
+        [
+          "Turn off “AP isolation” in the router",
+          "This setting stops Wi-Fi devices from seeing each other. It may be called client isolation. Look in the router's app or settings page under Wi-Fi or Advanced, and turn it off for your main network. Leave it on for guests."
+        ],
+        [
+          "Last resort: factory reset",
+          "If no phone can find it, reset the Chromecast, TV or speaker using the maker's steps and set it up again on your main Wi-Fi."
+        ]
+      ],
+      "tips": [
+        "Did it start with a new router? One person whose casting kept failing got it working by giving the 2.4 GHz and 5 GHz Wi-Fi different names and putting the smart devices on 2.4 GHz. Another person on the same router tried that and it didn't help.",
+        "If it works after a restart and then disappears within a day or so, suspect the router more than the TV or speaker. Several people went through resets with no lasting luck.",
+        "One Sonos owner's speaker vanished from AirPlay, and factory resets did nothing. Turning off a router setting called “IGMP snooping” brought it back. That's an advanced setting, so note how it was before you change it.",
+        "One Sonos owner's newer speakers didn't show up for AirPlay on their Mac until they turned IPv6 back on for the Mac. If you once switched IPv6 off, try turning it on again.",
+        "One mesh owner couldn't cast and suspected the Chromecast had joined a different mesh point than the phone. Test with the phone near the TV. If it only works there, ask the mesh maker's support about casting between points."
+      ],
+      "pro": [
+        "Your provider's router has no isolation setting, or it's locked. Ask the provider to turn it off, or to swap the box.",
+        "No phone or app can find it after a reset, but other devices are fine. Contact the maker, since the device may be faulty.",
+        "You're in a dorm, hotel or shared building. Those networks often block devices from seeing each other on purpose, so ask whoever runs it."
+      ],
+      "subs": [
+        "Chromecast",
+        "appletv",
+        "HomeNetworking"
+      ],
+      "q": "chromecast or airplay device not showing up same wifi fix",
+      "added": "2026-12-31",
+      "sources": [
+        {
+          "title": "No Cast destination found (Google)",
+          "url": "https://support.google.com/chromecast/answer/3249268?hl=en"
+        },
+        {
+          "title": "Can't find Chromecast or Google TV Streamer in the Google Home app (Google)",
+          "url": "https://support.google.com/chromecast/answer/9206302?hl=en"
+        },
+        {
+          "title": "If you don't see your Chromecast listed after setup (Google)",
+          "url": "https://support.google.com/chromecast/answer/3228316?hl=en"
+        },
+        {
+          "title": "Discovery troubleshooting (Google Cast)",
+          "url": "https://developers.google.com/cast/docs/discovery"
+        },
+        {
+          "title": "If screen mirroring or streaming isn't working on your AirPlay-compatible device (Apple)",
+          "url": "https://support.apple.com/en-me/102587"
+        },
+        {
+          "title": "Cast device or cast icon isn't showing in the Netflix app (Netflix)",
+          "url": "https://help.netflix.com/en/node/58351"
+        },
+        {
+          "title": "Nest Mini and Chromecast not working after getting new router (Three community)",
+          "url": "https://community.three.co.uk/t5/Broadband/Google-Nest-Mini-and-Chromecast-not-working-after-getting-new-router/m-p/62098"
+        },
+        {
+          "title": "Roam SL missing from AirPlay (Sonos community)",
+          "url": "https://en.community.sonos.com/portable-speakers-229130/roam-sl-missing-from-airplay-6933389"
+        },
+        {
+          "title": "AirPlay not connecting to Arc Ultra or Era 300s (Sonos community)",
+          "url": "https://en.community.sonos.com/controllers-and-music-services-229131/airplay-not-connecting-to-arc-ultra-or-era-300s-6931698"
+        },
+        {
+          "title": "Chromecast devices not appearing in Roon (Roon community)",
+          "url": "https://community.roonlabs.com/t/chromecast-devices-not-appearing-in-roon-despite-network-connection-ref-noclse/313291"
+        },
+        {
+          "title": "Chromecast and mesh routing issues (NETGEAR community)",
+          "url": "https://community.netgear.com/discussions/en-home-nighthawk-mesh-system/chromecast-and-mesh-routing-issues/1946485/replies/2097759"
+        },
+        {
+          "title": "Chrome on PC can't find Chromecast (Super User, found by Fixer)",
+          "url": "https://superuser.com/a/1512791"
         }
       ]
     }
